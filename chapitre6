@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapitre 6 · Bilan du 1er trimestre — Heure Bleue 6ème B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #eef3f8;
+    --surface: #ffffff;
+    --border: #dbe4ee;
+    --border-light: #e9eff5;
+    --text-primary: #172431;
+    --text-secondary: #5c6b7a;
+    --text-muted: #8f9daa;
+    --blue: #2d6ca8;
+    --blue-light: #e5eff9;
+    --amber: #d98e2b;
+    --amber-light: #fbf1e2;
+    --green: #1d9e75;
+    --green-light: #e8f5ef;
+    --red: #c0392b;
+    --red-light: #fbeae8;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+    color: var(--text-muted); text-decoration: none; margin-bottom: 1.5rem;
+  }
+  .back-link:hover { color: var(--blue); }
+
+  .chapter-head {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 26px 28px; margin-bottom: 1.75rem;
+  }
+  .chapter-head .badge {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 8px;
+  }
+  .chapter-head h1 { font-size: 30px; font-weight: 500; margin-bottom: 10px; }
+  .chapter-head p { font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
+  .rule-note {
+    margin-top: 14px; background: var(--amber-light); color: #7a4f10;
+    border-radius: 8px; padding: 11px 14px; font-size: 14px; line-height: 1.5;
+  }
+
+  .section-lbl {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted);
+    display: flex; align-items: center; gap: 10px; margin: 2.25rem 0 1rem;
+  }
+  .section-lbl::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 26px;
+  }
+  .card h2 { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+  .card .sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.5; }
+
+  .btn {
+    font-family: var(--font); font-size: 15px; font-weight: 500;
+    background: var(--blue); color: #fff; border: none;
+    border-radius: 9px; padding: 11px 22px; cursor: pointer;
+    transition: background .15s, opacity .15s;
+  }
+  .btn:hover { background: #235682; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.ghost { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn.ghost:hover { border-color: var(--blue); color: var(--blue); }
+  .btn.red { background: var(--red); }
+  .btn.red:hover { background: #9e2e22; }
+  .row-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 16px; }
+
+  /* ---------- MÉTÉO ---------- */
+  .meteo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .meteo-grid { grid-template-columns: repeat(2, 1fr); } }
+  .meteo-item {
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 10px 14px;
+    text-align: center; background: var(--bg); position: relative;
+    transition: border-color .2s, background .2s;
+  }
+  .meteo-item .emo { font-size: 44px; line-height: 1; }
+  .meteo-item .lbl { font-size: 13.5px; font-weight: 500; margin: 8px 0 4px; }
+  .meteo-item .desc { font-size: 12px; color: var(--text-secondary); line-height: 1.35; min-height: 32px; }
+  .meteo-item input {
+    margin-top: 10px; width: 70px; text-align: center; font-family: var(--mono);
+    font-size: 20px; font-weight: 500; border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 6px; background: var(--surface); color: var(--text-primary);
+  }
+  .meteo-item input:focus { outline: none; border-color: var(--blue); }
+  .meteo-item.profs { border-color: var(--red); background: var(--red-light); }
+  .meteo-item.profs::after {
+    content: 'Avis des profs'; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 10px; background: var(--red); color: #fff;
+    padding: 2px 8px; border-radius: 5px; white-space: nowrap;
+  }
+  .meteo-total { font-size: 13px; color: var(--text-muted); text-align: right; margin-top: 10px; }
+  .meteo-reveal {
+    margin-top: 16px; background: var(--red-light); border-left: 3px solid var(--red);
+    border-radius: 0 10px 10px 0; padding: 14px 16px; font-size: 15px; line-height: 1.55;
+  }
+
+  /* ---------- JEU PLUS OU MOINS ---------- */
+  .game-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+  .game-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .dots { display: flex; gap: 5px; flex: 1; max-width: 420px; }
+  .dot { flex: 1; height: 5px; border-radius: 4px; background: var(--border-light); }
+  .dot.done { background: var(--blue); }
+  .dot.active { background: var(--amber); }
+
+  .q-theme {
+    display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+    padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
+  }
+  .q-theme.good { background: var(--green-light); color: #146a4e; }
+  .q-theme.bad { background: var(--red-light); color: #8f2a1d; }
+  .q-text { font-size: 23px; font-weight: 500; line-height: 1.35; margin-bottom: 20px; }
+
+  .guess-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .guess-input {
+    width: 150px; font-family: var(--mono); font-size: 28px; font-weight: 500;
+    text-align: center; border: 2px solid var(--border); border-radius: 10px;
+    padding: 8px; color: var(--text-primary);
+  }
+  .guess-input:focus { outline: none; border-color: var(--blue); }
+  .guess-unit { font-size: 16px; color: var(--text-secondary); }
+  .feedback {
+    margin-top: 16px; min-height: 58px; font-size: 30px; font-weight: 700;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .feedback.plus { color: var(--blue); }
+  .feedback.moins { color: var(--amber); }
+  .feedback.win { color: var(--green); }
+  .feedback .tries { font-size: 13px; font-weight: 400; color: var(--text-muted); font-family: var(--mono); }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .history { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .history span { font-family: var(--mono); font-size: 13px; padding: 3px 8px; border-radius: 6px; background: var(--bg); color: var(--text-secondary); }
+
+  .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
+  .choice {
+    font-family: var(--font); font-size: 18px; font-weight: 500; text-align: left;
+    border: 2px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    background: var(--bg); cursor: pointer; color: var(--text-primary);
+    transition: border-color .15s, background .15s;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--blue); }
+  .choice.right { border-color: var(--green); background: var(--green-light); }
+  .choice.wrong { border-color: var(--red); background: var(--red-light); }
+  .choice:disabled { cursor: default; }
+
+  .reveal { margin-top: 22px; border-top: 1px dashed var(--border); padding-top: 20px; }
+  .big-num { font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .big-num.good { color: var(--green); }
+  .big-num.bad { color: var(--red); }
+  .big-cap { font-size: 16px; color: var(--text-secondary); margin: 6px 0 18px; }
+  .explain { font-size: 16px; line-height: 1.6; margin-top: 18px; }
+  .explain strong { color: var(--text-primary); }
+  .explain .alert { color: var(--red); font-weight: 700; }
+
+  /* bars (single series, direct-labelled) */
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 54px; align-items: center; gap: 10px; }
+  .bar-lbl { font-size: 14px; color: var(--text-secondary); text-align: right; }
+  .bar-track { height: 18px; background: transparent; position: relative; }
+  .bar-fill { height: 100%; width: 0; border-radius: 0 4px 4px 0; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+  .bar-val { font-family: var(--mono); font-size: 15px; font-weight: 500; }
+  .bar-row.hl .bar-lbl { color: var(--text-primary); font-weight: 700; }
+
+  /* column chart (months / days) */
+  .cols { display: flex; align-items: flex-end; gap: 4px; height: 190px; border-bottom: 1px solid var(--border); padding: 0 4px; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+  .col .c-bar { width: 100%; max-width: 70px; height: 0; border-radius: 4px 4px 0 0; transition: height .9s cubic-bezier(.2,.8,.2,1); }
+  .col .c-val { font-family: var(--mono); font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .col-lbls { display: flex; gap: 4px; padding: 6px 4px 0; }
+  .col-lbls div { flex: 1; text-align: center; font-size: 12.5px; color: var(--text-secondary); }
+  .cols.thin .c-val { font-size: 11px; }
+  .cols.thin + .col-lbls div { font-size: 10px; }
+
+  /* dot grid (29 élèves) */
+  .people { display: grid; grid-template-columns: repeat(15, 1fr); gap: 7px; max-width: 520px; }
+  .person { aspect-ratio: 1; border-radius: 50%; background: var(--border); transform: scale(.4); opacity: 0; transition: transform .35s, opacity .35s, background .35s; }
+  .person.on { transform: scale(1); opacity: 1; }
+  .person.hit-good { background: var(--green); }
+  .person.hit-bad { background: var(--red); }
+  .person.miss { background: var(--border); }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  /* ---------- TABLEAU DE BORD ---------- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .panel { border-radius: 12px; padding: 18px 20px; }
+  .panel.good { background: var(--green-light); }
+  .panel.bad { background: var(--red-light); }
+  .panel h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; }
+  .panel.good h3 { color: #146a4e; }
+  .panel.bad h3 { color: #8f2a1d; }
+  .panel ul { list-style: none; }
+  .panel li { font-size: 15px; line-height: 1.45; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .panel li:last-child { border-bottom: none; }
+  .panel li b { font-family: var(--mono); }
+  .multiples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  @media (max-width: 700px) { .multiples { grid-template-columns: 1fr; } }
+  .mini { border: 1px solid var(--border-light); border-radius: 12px; padding: 14px 14px 10px; }
+  .mini h4 { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+  .mini .cols { height: 120px; }
+  .note-small { font-size: 12.5px; color: var(--text-muted); margin-top: 10px; }
+
+  /* ---------- DÉLÉGUÉS ---------- */
+  .deleg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .deleg-grid { grid-template-columns: 1fr; } }
+  .deleg-box label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .deleg-box textarea {
+    width: 100%; min-height: 150px; font-family: var(--font); font-size: 14.5px; line-height: 1.45;
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; resize: vertical; color: var(--text-primary);
+  }
+  .deleg-box textarea:focus { outline: none; border-color: var(--blue); }
+
+  /* ---------- CONTRAT ---------- */
+  .defi {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+    cursor: pointer; user-select: none; transition: border-color .15s, background .15s;
+  }
+  .defi:hover { border-color: var(--blue); }
+  .defi.checked { border-color: var(--blue); background: var(--blue-light); }
+  .defi.locked { opacity: .45; cursor: not-allowed; }
+  .defi .box {
+    width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; color: transparent; font-size: 14px; margin-top: 1px;
+  }
+  .defi.checked .box { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .defi .d-title { font-size: 16px; font-weight: 500; }
+  .defi .d-goal { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+  .counter { font-family: var(--mono); font-size: 13px; color: var(--blue); text-align: right; margin-bottom: 10px; }
+
+  .contract {
+    margin-top: 20px; border: 2px solid var(--blue); border-radius: 14px; padding: 24px 26px; background: #fbfdff;
+  }
+  .contract h3 { font-size: 22px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .contract .c-sub { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 16px; }
+  .contract ol { margin-left: 22px; }
+  .contract li { font-size: 17px; line-height: 1.5; margin-bottom: 10px; }
+  .contract li span { display: block; font-size: 13.5px; color: var(--text-secondary); }
+  .contract .sign { margin-top: 18px; font-size: 14px; color: var(--text-secondary); border-top: 1px dashed var(--border); padding-top: 12px; }
+
+  .finish-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; gap: 12px; flex-wrap: wrap; }
+  .finish-hint { font-size: 12.5px; color: var(--text-muted); }
+
+  .hidden { display: none !important; }
+  .foot { text-align: center; padding: 2.5rem 0 0; font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.05em; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    body * { visibility: hidden; }
+    .print-target, .print-target * { visibility: visible; }
+    .print-target { position: absolute; top: 0; left: 0; width: 100%; border: none; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="index.html" class="back-link">← Retour au sommaire</a>
+
+  <div class="chapter-head">
+    <div class="badge">Chapitre 6 · Vivre ensemble en classe</div>
+    <h1>📊 Bilan du 1er trimestre : la 6B face à ses chiffres</h1>
+    <p>Demain soir, c'est le conseil de classe. Tous vos professeurs vont parler de la 6B. Aujourd'hui, on regarde ensemble ce qu'ils voient : les résultats, l'ambiance, l'attitude du groupe. Les chiffres viennent des bulletins et de Pronote. Ensuite, on décide ensemble de ce qui doit changer au 2e trimestre.</p>
+    <div class="rule-note">⚠️ <strong>La règle du jour :</strong> on parle de la <strong>classe</strong>, jamais d'un élève en particulier. Aucun nom, aucun regard vers un camarade. Chacun se demande seulement : « Et moi, je fais partie de quel chiffre ? »</div>
+  </div>
+
+  <!-- ÉTAPE 1 · MÉTÉO -->
+  <div class="section-lbl">Étape 1 · La météo de la classe</div>
+  <div class="card">
+    <h2>Selon vous, quel temps fait-il dans la 6B ?</h2>
+    <div class="sub">Vote à main levée. Chaque élève vote une seule fois et le professeur note le nombre de mains sous chaque météo.</div>
+    <div class="meteo-grid" id="meteoGrid"></div>
+    <div class="meteo-total" id="meteoTotal">0 vote</div>
+    <div class="row-btns">
+      <button class="btn" id="meteoBtn" onclick="revealMeteo()">Voir l'avis des professeurs</button>
+    </div>
+    <div class="meteo-reveal hidden" id="meteoReveal">
+      <strong>Pour vos professeurs, la météo de la 6B est 🌧️ Nuageux avec averses, et l'orage approche.</strong><br>
+      Vous êtes une classe <strong>dynamique, participative et capable</strong> : c'est le soleil. Mais depuis la rentrée, vous prenez vos aises : les <strong>bavardages augmentent</strong>, les oublis s'accumulent, et <strong>novembre a été le pire mois</strong> du trimestre. On va voir les chiffres.
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 · PLUS OU MOINS -->
+  <div class="section-lbl">Étape 2 · Le jeu « C'est plus ! C'est moins ! »</div>
+  <div class="card" id="gameCard">
+    <div class="game-top">
+      <div class="game-title" id="qCount">Question 1 / 11</div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div id="qZone"></div>
+    <div class="row-btns" id="gameNav">
+      <button class="btn ghost" id="revealBtn" onclick="reveal()">Révéler la réponse</button>
+      <button class="btn hidden" id="nextBtn" onclick="nextQ()">Question suivante →</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 · TABLEAU DE BORD -->
+  <div class="section-lbl">Étape 3 · Le tableau de bord de la 6B</div>
+  <div class="card">
+    <h2>Ce qu'il faut retenir</h2>
+    <div class="sub">Le bilan du trimestre en un seul coup d'œil.</div>
+    <div class="two-col">
+      <div class="panel good">
+        <h3>✅ Nos forces</h3>
+        <ul>
+          <li>Une <b>moyenne de 14,49</b> : la classe a de bonnes capacités.</li>
+          <li>La <b>participation</b> est citée chez les <b>29 élèves sur 29</b>.</li>
+          <li>Une classe <b>dynamique</b>, volontaire et active à l'oral.</li>
+          <li>Seulement <b>9 retards</b> sur tout le trimestre.</li>
+          <li>Des réussites en <b>EPS</b> (16,52) et en <b>arts plastiques</b> (16,39).</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3>⚠️ Nos alertes</h3>
+        <ul>
+          <li><b>21 élèves sur 29</b> ont reçu un mot pour bavardage.</li>
+          <li><b>63 mots</b> dans le carnet, contre <b>8</b> encouragements.</li>
+          <li><b>14 punitions en novembre</b>, contre 2 en octobre.</li>
+          <li><b>54 oublis de matériel</b>, dont 29 en maths.</li>
+          <li><b>18 leçons non apprises</b> et <b>14 travaux non faits</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="multiples">
+      <div class="mini"><h4>Mots dans le carnet</h4><div class="cols" id="m1"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
+      <div class="mini"><h4>Punitions</h4><div class="cols" id="m2"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
+      <div class="mini"><h4>Oublis de matériel</h4><div class="cols" id="m3"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
+    </div>
+    <div class="note-small">Les chiffres de novembre s'arrêtent au 27/11 : le mois n'est même pas terminé. Octobre montre que la classe sait faire beaucoup mieux.</div>
+  </div>
+
+  <!-- ÉTAPE 4 · DÉLÉGUÉS -->
+  <div class="section-lbl">Étape 4 · La parole de la classe pour le conseil de demain</div>
+  <div class="card print-target-wrap" id="delegCard">
+    <h2>🗣️ Ce que les délégués diront au conseil de classe</h2>
+    <div class="sub">La classe en discute et les délégués écrivent. Pas de noms : on parle du groupe. Pensez aussi à ce qui pourrait vous aider (place dans la classe, organisation, rappels…).</div>
+    <div class="deleg-grid">
+      <div class="deleg-box"><label>👍 Ce qui va bien</label><textarea id="dg1" placeholder="Ex. : on aime participer, l'ambiance entre nous est bonne…"></textarea></div>
+      <div class="deleg-box"><label>👎 Ce qui ne va pas</label><textarea id="dg2" placeholder="Ex. : trop de bruit au début des cours…"></textarea></div>
+      <div class="deleg-box"><label>💡 Ce que la classe propose</label><textarea id="dg3" placeholder="Ex. : entrer en silence, vérifier son sac la veille…"></textarea></div>
+    </div>
+    <div class="row-btns no-print">
+      <button class="btn ghost" onclick="printBlock('delegCard')">🖨️ Imprimer pour les délégués</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 5 · CONTRAT -->
+  <div class="section-lbl">Étape 5 · Fiche récap : le contrat de la 6B</div>
+  <div class="card">
+    <h2>Nos 3 défis pour le 2e trimestre</h2>
+    <div class="sub">La classe vote et le professeur coche les <strong>3 défis</strong> retenus. On fera le point ensemble à chaque Heure Bleue.</div>
+    <div class="counter" id="defiCounter">0 / 3 défis choisis</div>
+    <div id="defis"></div>
+
+    <div class="contract hidden" id="contract">
+      <h3>📜 Le contrat de la 6B</h3>
+      <div class="c-sub">2e trimestre 2026-2027 · Bilan à chaque Heure Bleue</div>
+      <ol id="contractList"></ol>
+      <div class="sign">La 6B s'engage, tous ensemble. Objectif : qu'au prochain bilan, la météo de la classe soit ☀️.</div>
+    </div>
+    <div class="row-btns no-print">
+      <button class="btn ghost" onclick="resetDefis()">Recommencer le vote</button>
+      <button class="btn ghost" id="printContractBtn" onclick="printBlock('contract')" disabled>🖨️ Imprimer le contrat</button>
+    </div>
+  </div>
+
+  <div class="finish-row">
+    <div class="finish-hint">Les textes des délégués et les défis choisis sont enregistrés sur cet ordinateur.</div>
+    <button class="btn" onclick="finishChapter()">Terminer le chapitre ✓</button>
+  </div>
+
+  <div class="foot">Heure Bleue · 6ème B · Bilan du 1er trimestre · Sources : bulletins T1, carnets et punitions Pronote</div>
+</div>
+
+<script>
+/* ===================== DONNÉES DE CLASSE (anonymes) ===================== */
+const COL = { blue: 'var(--blue)', red: 'var(--red)', green: 'var(--green)', amber: 'var(--amber)', grey: '#c3ced8' };
+
+const QUESTIONS = [
+  { theme: 'good', tag: '📚 Les résultats', type: 'num',
+    q: "Quelle est la moyenne générale de la classe au 1er trimestre ?", unit: '/ 20',
+    answer: 14.49, tol: 0.3, step: '0.01', display: '14,49', cap: 'de moyenne générale pour la 6B',
+    viz: { kind: 'bars', color: 'blue', unit: '', data: [['EPS',16.52],['Arts plastiques',16.39],['Anglais',14.80],['Français',14.77],['Physique-chimie',13.74],['Éduc. musicale',13.52],['Maths',13.43],['Histoire-géo',12.49]], max: 20, dec: true },
+    explain: "<strong>C'est un bon niveau !</strong> 21 élèves sur 29 ont plus de 13 de moyenne. La 6B a de vraies capacités. La matière la plus difficile pour la classe : l'histoire-géo." },
+
+  { theme: 'good', tag: '🙋 La participation', type: 'num',
+    q: "Sur les 29 élèves, combien ont une appréciation de bulletin qui parle de leur participation ?", unit: 'élèves',
+    answer: 29, tol: 0, display: '29 / 29', cap: 'élèves : la participation est citée pour toute la classe',
+    viz: { kind: 'people', n: 29, color: 'good', legend: ['Participation citée', 'Non citée'] },
+    explain: "<strong>C'est LE point fort de la 6B.</strong> Vous êtes une classe vivante, qui lève la main, qui s'intéresse. Les professeurs l'écrivent dans presque toutes les matières. <span class='alert'>Mais attention : participer, ce n'est pas bavarder…</span>" },
+
+  { theme: 'good', tag: '⏰ La ponctualité', type: 'num',
+    q: "Combien de retards pour TOUTE la classe sur le trimestre ?", unit: 'retards',
+    answer: 9, tol: 0, display: '9', cap: 'retards seulement, pour toute la classe',
+    viz: null,
+    explain: "<strong>Bravo !</strong> Seulement 6 élèves ont eu un retard, et 12 élèves n'ont eu <strong>ni absence ni retard</strong> du trimestre. La ponctualité, la 6B sait faire." },
+
+  { theme: 'bad', tag: '📝 Le carnet Pronote', type: 'num',
+    q: "Combien de mots (observations) les professeurs ont-ils écrits dans le carnet des élèves de la 6B ce trimestre ?", unit: 'mots',
+    answer: 63, tol: 0, display: '63', cap: 'mots dans le carnet (bavardages, agitation, comportement…)',
+    viz: { kind: 'bars', unit: '', data: [['Mots négatifs',63,'red'],['Encouragements',8,'green']], max: 63 },
+    explain: "63 mots pour signaler un problème, contre <strong>seulement 8 encouragements</strong>. <span class='alert'>Pour 1 mot positif, il y a presque 8 mots négatifs.</span> 22 élèves de la classe ont reçu au moins un mot." },
+
+  { theme: 'bad', tag: '🗣️ Les bavardages', type: 'num',
+    q: "Combien d'élèves de la 6B ont reçu AU MOINS UN mot pour bavardage ?", unit: 'élèves sur 29',
+    answer: 21, tol: 0, display: '21 / 29', cap: 'élèves ont reçu un mot pour bavardage',
+    viz: { kind: 'people', n: 29, hit: 21, color: 'bad', legend: ['Au moins un mot pour bavardage', 'Aucun'] },
+    explain: "<span class='alert'>Presque 3 élèves sur 4 !</span> Le bavardage n'est pas le problème de « quelques-uns » : c'est le problème du <strong>groupe</strong>. Il y a eu 43 mots pour bavardage en tout." },
+
+  { theme: 'bad', tag: '🗣️ Les bavardages', type: 'choice',
+    q: "Dans quelle matière y a-t-il eu le PLUS de mots pour bavardage ?",
+    choices: ['Anglais', 'Mathématiques', 'Français', 'Éducation musicale'], answer: 0,
+    display: '26', cap: 'mots pour bavardage en anglais',
+    viz: { kind: 'bars', unit: '', data: [['Anglais',26,'red'],['Maths',11,'red'],['Français',3,'red'],['Éduc. musicale',2,'red'],['Arts plastiques',1,'red']], max: 26 },
+    explain: "Une phrase revient <strong>24 fois</strong> dans le carnet : « <em>Bavarde dès son entrée en classe</em> ». <span class='alert'>Le problème commence dès la porte de la salle.</span> Dans les bulletins, les professeurs de <strong>SVT</strong> et d'<strong>éducation musicale</strong> parlent aussi beaucoup de bavardages et d'agitation." },
+
+  { theme: 'bad', tag: '⚖️ Les punitions', type: 'num',
+    q: "En septembre : 3 punitions. En octobre : 2 punitions. Et en NOVEMBRE ?", unit: 'punitions',
+    answer: 14, tol: 0, display: '14', cap: 'punitions en novembre (retenues et devoirs supplémentaires)',
+    viz: { kind: 'cols', color: 'red', data: [['Septembre',3],['Octobre',2],['Novembre',14]] },
+    explain: "<span class='alert'>7 fois plus qu'en octobre !</span> Sur le trimestre, il y a eu 19 punitions : <strong>7 retenues</strong> et <strong>12 devoirs supplémentaires</strong>. Motifs : oublis de matériel, bavardages, attitude incorrecte, travail non fait, oublis de carnet. Plus vous vous sentez à l'aise au collège, plus le cadre se relâche, et ce n'est pas acceptable." },
+
+  { theme: 'bad', tag: '📅 Une journée noire', type: 'num',
+    q: "Le mardi 17 novembre, combien de mots ont été écrits dans le carnet des élèves de la 6B, en UNE seule journée ?", unit: 'mots',
+    answer: 8, tol: 0, display: '8', cap: 'mots en une seule journée',
+    viz: { kind: 'cols', color: 'red', thin: true, hl: '17', data: [['2',1],['3',1],['6',2],['9',2],['10',1],['12',1],['13',1],['16',3],['17',8],['18',1],['19',4],['20',1],['24',1],['26',1],['27',2]] },
+    explain: "Dont <strong>6 en éducation musicale</strong> pendant un travail de groupe : « amusements inutiles », « dispersion », « malgré de nombreux rappels ». Le graphique montre tous les mots de novembre, jour par jour : <span class='alert'>il y en a presque tous les jours de classe.</span>" },
+
+  { theme: 'bad', tag: '🎒 Le matériel', type: 'num',
+    q: "Combien d'oublis de matériel ont été notés pour la 6B ce trimestre ?", unit: 'oublis',
+    answer: 54, tol: 0, display: '54', cap: 'oublis de matériel, pour 21 élèves',
+    viz: { kind: 'bars', unit: '', data: [['Maths',29,'amber'],['Français',12,'amber'],['EMC',6,'amber'],['Physique-chimie',3,'amber'],['SVT',2,'amber'],['EPS',1,'amber'],['Histoire-géo',1,'amber']], max: 29 },
+    explain: "<span class='alert'>Presque un oubli par jour de classe.</span> Plus de la moitié sont en <strong>mathématiques</strong> (compas, cahier d'exercices, devoir maison…). Souvenez-vous du chapitre 1 : le sac se prépare <strong>la veille</strong>, avec l'emploi du temps." },
+
+  { theme: 'bad', tag: '📖 Le travail à la maison', type: 'num',
+    q: "Combien de leçons NON apprises ont été relevées en histoire-géographie ?", unit: 'leçons',
+    answer: 18, tol: 0, display: '18', cap: 'leçons non apprises en histoire-géo, pour 13 élèves',
+    viz: { kind: 'bars', unit: '', data: [['Leçons non apprises',18,'red'],['Travaux non faits',14,'red']], max: 18 },
+    explain: "Et <strong>14 travaux non faits</strong> (surtout en maths, puis en physique-chimie et en français). La semaine dernière, les 4 leçons non apprises relevées dans tout le collège étaient… <span class='alert'>toutes en 6B</span>. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise." },
+
+  { theme: 'bad', tag: '👨‍👩‍👧 Les parents', type: 'num',
+    q: "Sur 4 mots écrits dans le carnet Pronote, combien sont lus par les parents ?", unit: 'sur 4',
+    answer: 3, tol: 0, display: '3 / 4', cap: 'mots sont lus par les parents (73 %)',
+    viz: { kind: 'people', n: 4, hit: 3, color: 'bad', big: true, legend: ['Lu par un parent', 'Pas encore lu'] },
+    explain: "Chaque mot arrive sur le téléphone de vos parents, et Pronote indique au professeur <strong>qui l'a lu, et quand</strong>. <span class='alert'>Ce qui se passe en classe ne reste pas en classe.</span> Et demain soir, au conseil de classe, tous vos professeurs auront ces chiffres sous les yeux." }
+];
+
+const MONTHS = { obs: [21,12,30], pun: [3,2,14], oub: [23,9,22] };
+
+/* ===================== MÉTÉO ===================== */
+const METEO = [
+  { emo: '☀️', lbl: 'Grand soleil', desc: 'Calme, sérieux, tout le monde travaille' },
+  { emo: '⛅', lbl: 'Éclaircies', desc: 'Ça va, avec quelques nuages' },
+  { emo: '🌧️', lbl: 'Averses', desc: 'Souvent agités, des bavardages' },
+  { emo: '⛈️', lbl: 'Orage', desc: 'Difficile de travailler' }
+];
+function buildMeteo() {
+  const g = document.getElementById('meteoGrid');
+  g.innerHTML = METEO.map((m, i) => `
+    <div class="meteo-item" id="met${i}">
+      <div class="emo">${m.emo}</div><div class="lbl">${m.lbl}</div><div class="desc">${m.desc}</div>
+      <input type="number" min="0" max="29" value="0" oninput="meteoTotal()">
+    </div>`).join('');
+}
+function meteoTotal() {
+  let t = 0; document.querySelectorAll('#meteoGrid input').forEach(i => t += (+i.value || 0));
+  document.getElementById('meteoTotal').textContent = t + (t > 1 ? ' votes' : ' vote') + ' / 29';
+}
+function revealMeteo() {
+  document.getElementById('met2').classList.add('profs');
+  document.getElementById('meteoReveal').classList.remove('hidden');
+  document.getElementById('meteoBtn').disabled = true;
+}
+
+/* ===================== JEU ===================== */
+let qi = 0, tries = [], revealed = false;
+
+function buildDots() {
+  document.getElementById('dots').innerHTML = QUESTIONS.map((_, i) =>
+    `<div class="dot ${i < qi ? 'done' : i === qi ? 'active' : ''}"></div>`).join('');
+  document.getElementById('qCount').textContent = `Question ${qi + 1} / ${QUESTIONS.length}`;
+}
+
+function renderQ() {
+  const Q = QUESTIONS[qi]; tries = []; revealed = false;
+  buildDots();
+  let body = `<span class="q-theme ${Q.theme}">${Q.tag}</span><div class="q-text">${Q.q}</div>`;
+  if (Q.type === 'num') {
+    body += `<div class="guess-row">
+        <input class="guess-input" id="guess" type="text" inputmode="decimal" autocomplete="off" placeholder="?" onkeydown="if(event.key==='Enter')propose()">
+        <span class="guess-unit">${Q.unit}</span>
+        <button class="btn" onclick="propose()">Proposer</button>
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="history" id="hist"></div>`;
+  } else {
+    body += `<div class="choices">${Q.choices.map((c, i) => `<button class="choice" id="ch${i}" onclick="pick(${i})">${c}</button>`).join('')}</div>`;
+  }
+  body += `<div class="reveal hidden" id="rev"></div>`;
+  document.getElementById('qZone').innerHTML = body;
+  document.getElementById('revealBtn').classList.remove('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+  const g = document.getElementById('guess'); if (g && qi > 0) g.focus({ preventScroll: true });
+}
+
+function propose() {
+  if (revealed) return;
+  const Q = QUESTIONS[qi];
+  const inp = document.getElementById('guess');
+  const v = parseFloat(String(inp.value).replace(',', '.'));
+  if (isNaN(v)) return;
+  tries.push(v);
+  const fb = document.getElementById('fb');
+  const nTry = `<span class="tries">essai n°${tries.length}</span>`;
+  if (Math.abs(v - Q.answer) <= Q.tol + 1e-9) {
+    fb.className = 'feedback win'; fb.innerHTML = `🎯 BRAVO ! ${nTry}`;
+    setTimeout(reveal, 500);
+  } else if (v < Q.answer) {
+    fb.className = 'feedback plus'; fb.innerHTML = `⬆️ C'EST PLUS ! ${nTry}`;
+  } else {
+    fb.className = 'feedback moins'; fb.innerHTML = `⬇️ C'EST MOINS ! ${nTry}`;
+  }
+  fb.classList.remove('shake'); void fb.offsetWidth; if (!fb.classList.contains('win')) fb.classList.add('shake');
+  document.getElementById('hist').innerHTML = tries.map(t => `<span>${String(t).replace('.', ',')}</span>`).join('');
+  inp.value = ''; inp.focus();
+}
+
+function pick(i) {
+  if (revealed) return;
+  const Q = QUESTIONS[qi];
+  document.getElementById('ch' + i).classList.add(i === Q.answer ? 'right' : 'wrong');
+  if (i === Q.answer) reveal();
+}
+
+function animateNum(el, target, text) {
+  const isDec = text.includes(',') && !text.includes('/');
+  const dur = 1100, t0 = performance.now();
+  const lead = parseFloat(text.replace(',', '.'));
+  const suffix = text.includes('/') ? text.slice(text.indexOf('/') - 1) : '';
+  function f(now) {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    const val = lead * e;
+    el.textContent = p < 1 ? (isDec ? val.toFixed(2).replace('.', ',') : Math.round(val)) + suffix : text;
+    if (p < 1) requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+}
+
+function reveal() {
+  if (revealed) return; revealed = true;
+  const Q = QUESTIONS[qi];
+  if (Q.type === 'choice') {
+    Q.choices.forEach((_, i) => { const b = document.getElementById('ch' + i); b.disabled = true; if (i === Q.answer) b.classList.add('right'); });
+  } else {
+    const inp = document.getElementById('guess'); if (inp) inp.disabled = true;
+  }
+  const rev = document.getElementById('rev');
+  rev.innerHTML = `<div class="big-num ${Q.theme}" id="bigNum">0</div><div class="big-cap">${Q.cap}</div>
+    <div id="viz"></div><div class="explain">${Q.explain}</div>`;
+  rev.classList.remove('hidden');
+  animateNum(document.getElementById('bigNum'), Q.answer, Q.display);
+  if (Q.viz) drawViz(document.getElementById('viz'), Q.viz);
+  document.getElementById('revealBtn').classList.add('hidden');
+  const nb = document.getElementById('nextBtn');
+  nb.classList.remove('hidden');
+  nb.textContent = qi === QUESTIONS.length - 1 ? 'Voir le tableau de bord ↓' : 'Question suivante →';
+}
+
+function nextQ() {
+  if (qi === QUESTIONS.length - 1) {
+    qi = QUESTIONS.length; buildDots();
+    document.getElementById('qCount').textContent = 'Jeu terminé';
+    document.getElementById('nextBtn').classList.add('hidden');
+    document.querySelectorAll('.section-lbl')[2].scrollIntoView({ behavior: 'smooth' });
+    animateMultiples();
+    return;
+  }
+  qi++; renderQ();
+  document.getElementById('gameCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ===================== GRAPHIQUES ===================== */
+function fmt(v, dec) { return dec ? v.toFixed(2).replace('.', ',') : v; }
+
+function drawViz(el, v) {
+  if (v.kind === 'bars') {
+    el.innerHTML = '<div class="bars">' + v.data.map((d, i) => `
+      <div class="bar-row" title="${d[0]} : ${fmt(d[1], v.dec)}">
+        <div class="bar-lbl">${d[0]}</div>
+        <div class="bar-track"><div class="bar-fill" data-w="${d[1] / v.max * 100}" style="background:${COL[d[2] || v.color || 'blue']}"></div></div>
+        <div class="bar-val">${fmt(d[1], v.dec)}</div>
+      </div>`).join('') + '</div>';
+    requestAnimationFrame(() => setTimeout(() => el.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%'), 60));
+  }
+  if (v.kind === 'cols') {
+    drawCols(el, v.data, v.color, v.thin, v.hl);
+  }
+  if (v.kind === 'people') {
+    const hit = v.hit === undefined ? v.n : v.hit;
+    const cls = v.color === 'good' ? 'hit-good' : 'hit-bad';
+    const style = v.big ? 'style="grid-template-columns:repeat(4,60px);gap:14px;max-width:none"' : '';
+    el.innerHTML = `<div class="people" ${style}>${Array.from({ length: v.n }, (_, i) =>
+      `<div class="person ${i < hit ? cls : 'miss'}"></div>`).join('')}</div>
+      <div class="legend"><span><i style="background:${v.color === 'good' ? COL.green : COL.red}"></i>${v.legend[0]}</span>${hit < v.n ? `<span><i style="background:var(--border)"></i>${v.legend[1]}</span>` : ''}</div>`;
+    el.querySelectorAll('.person').forEach((p, i) => setTimeout(() => p.classList.add('on'), 40 * i));
+  }
+}
+
+function drawCols(el, data, color, thin, hl) {
+  const max = Math.max(...data.map(d => d[1]));
+  el.innerHTML = `<div class="cols ${thin ? 'thin' : ''}">${data.map(d => `
+      <div class="col" title="${d[0]} : ${d[1]}"><div class="c-val">${d[1]}</div>
+      <div class="c-bar" data-h="${d[1] / max * 82}" style="background:${hl && d[0] !== hl ? COL.grey : COL[color]}"></div></div>`).join('')}</div>
+    <div class="col-lbls">${data.map(d => `<div>${thin ? d[0] + '/11' : d[0]}</div>`).join('')}</div>`;
+  setTimeout(() => el.querySelectorAll('.c-bar').forEach(b => b.style.height = b.dataset.h + '%'), 60);
+}
+
+function miniCols(id, arr, color) {
+  const el = document.getElementById(id), max = Math.max(...arr);
+  el.innerHTML = arr.map((v, i) => `<div class="col" title="${['Septembre','Octobre','Novembre'][i]} : ${v}"><div class="c-val">${v}</div>
+    <div class="c-bar" data-h="${v / max * 78}" style="background:${i === 2 ? COL[color] : COL.grey}"></div></div>`).join('');
+}
+let multDone = false;
+function animateMultiples() {
+  if (multDone) return; multDone = true;
+  document.querySelectorAll('.multiples .c-bar').forEach(b => b.style.height = b.dataset.h + '%');
+}
+
+/* ===================== DÉLÉGUÉS ===================== */
+const DELEG_KEY = 'hvc_ch6_deleg_v1';
+function loadDeleg() {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(DELEG_KEY) || '{}'); } catch (e) {}
+  ['dg1', 'dg2', 'dg3'].forEach(id => {
+    const t = document.getElementById(id); t.value = s[id] || '';
+    t.addEventListener('input', () => { s[id] = t.value; try { localStorage.setItem(DELEG_KEY, JSON.stringify(s)); } catch (e) {} });
+  });
+}
+
+/* ===================== DÉFIS / CONTRAT ===================== */
+const DEFIS = [
+  ['🤫 Entrer en classe en silence', 'Plus aucun mot « bavarde dès son entrée en classe ».'],
+  ['🗣️ Diviser les bavardages par deux', 'Moins de 20 mots pour bavardage sur tout le trimestre (43 au 1er).'],
+  ['🎒 Zéro oubli en maths', 'Compas, cahiers et devoir maison vérifiés la veille.'],
+  ['📖 Leçons apprises en histoire-géo', 'Aucune leçon non apprise sur un mois entier.'],
+  ['✍️ Travail fait à chaque cours', 'Moins de 5 travaux non faits sur le trimestre (14 au 1er).'],
+  ['🙋 Lever la main avant de parler', 'Garder notre super participation, mais chacun son tour.'],
+  ['🎵 Un groupe calme en musique et en SVT', 'Travailler en groupe sans dispersion ni « amusements inutiles ».'],
+  ['⭐ Plus d\'encouragements que de mots', 'Retourner la balance : 8 encouragements contre 63 mots au 1er trimestre.']
+];
+const DEFI_KEY = 'hvc_ch6_checks_v1';
+let chosen = [];
+function loadDefis() { try { chosen = JSON.parse(localStorage.getItem(DEFI_KEY) || '[]'); } catch (e) { chosen = []; } renderDefis(); }
+function saveDefis() { try { localStorage.setItem(DEFI_KEY, JSON.stringify(chosen)); } catch (e) {} }
+function renderDefis() {
+  const full = chosen.length >= 3;
+  document.getElementById('defis').innerHTML = DEFIS.map((d, i) => {
+    const on = chosen.includes(i);
+    return `<div class="defi ${on ? 'checked' : ''} ${full && !on ? 'locked' : ''}" onclick="toggleDefi(${i})">
+      <div class="box">✓</div><div><div class="d-title">${d[0]}</div><div class="d-goal">${d[1]}</div></div></div>`;
+  }).join('');
+  document.getElementById('defiCounter').textContent = chosen.length + ' / 3 défis choisis';
+  const c = document.getElementById('contract');
+  if (full) {
+    document.getElementById('contractList').innerHTML = chosen.map(i => `<li>${DEFIS[i][0]}<span>${DEFIS[i][1]}</span></li>`).join('');
+    c.classList.remove('hidden');
+  } else c.classList.add('hidden');
+  document.getElementById('printContractBtn').disabled = !full;
+}
+function toggleDefi(i) {
+  const k = chosen.indexOf(i);
+  if (k >= 0) chosen.splice(k, 1); else if (chosen.length < 3) chosen.push(i); else return;
+  saveDefis(); renderDefis();
+}
+function resetDefis() { chosen = []; saveDefis(); renderDefis(); }
+
+/* ===================== DIVERS ===================== */
+function printBlock(id) {
+  const el = document.getElementById(id);
+  el.classList.add('print-target');
+  window.print();
+  setTimeout(() => el.classList.remove('print-target'), 500);
+}
+function finishChapter() { window.location.href = 'index.html?done=6'; }
+
+window.addEventListener('load', () => {
+  buildMeteo(); renderQ(); loadDeleg(); loadDefis();
+  miniCols('m1', MONTHS.obs, 'red'); miniCols('m2', MONTHS.pun, 'red'); miniCols('m3', MONTHS.oub, 'amber');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) animateMultiples(); }), { threshold: 0.4 });
+  io.observe(document.querySelector('.multiples'));
+});
+</script>
+</body>
+</html>
