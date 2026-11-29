@@ -464,12 +464,12 @@ const QUESTIONS = [
     q: "Combien de leçons NON apprises ont été relevées en histoire-géographie ?", unit: 'leçons',
     answer: 18, tol: 0, display: '18', cap: 'leçons non apprises en histoire-géo, pour 13 élèves',
     viz: { kind: 'bars', unit: '', data: [['Leçons non apprises',18,'red'],['Travaux non faits',14,'red']], max: 18 },
-    explain: "Et <strong>14 travaux non faits</strong> (surtout en maths, puis en physique-chimie et en français). La semaine dernière, sur les 10 classes du récapitulatif de la vie scolaire (de la 6e à la 3e), il y a eu 4 leçons non apprises… <span class='alert'>et les 4 étaient en 6B</span>. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise." },
+    explain: "Et <strong>14 travaux non faits</strong> (surtout en maths, puis en physique-chimie et en français). La semaine dernière, dans tout le collège (les 10 classes, de la 6e à la 3e), il y a eu 4 leçons non apprises… <span class='alert'>et les 4 étaient en 6B</span>. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise." },
 
   { theme: 'bad', tag: '👨‍👩‍👧 Les parents', type: 'num',
     q: "Sur 4 mots écrits dans le carnet Pronote, combien sont lus par les parents ?", unit: 'sur 4',
-    answer: 3, tol: 0, display: '3 / 4', cap: 'mots sont lus par les parents (73 %)',
-    viz: { kind: 'people', n: 4, hit: 3, color: 'bad', big: true, legend: ['Lu par un parent', 'Pas encore lu'] },
+    answer: 3, tol: 0, display: '3 / 4', cap: 'mots sont lus par au moins un des deux parents (73 %)',
+    viz: { kind: 'people', n: 4, hit: 3, color: 'bad', big: true, legend: ['Lu par au moins un parent', 'Lu par aucun parent'] },
     explain: "Chaque mot arrive sur le téléphone de vos parents, et Pronote indique au professeur <strong>qui l'a lu, et quand</strong>. <span class='alert'>Ce qui se passe en classe ne reste pas en classe.</span> Et demain soir, au conseil de classe, tous vos professeurs auront ces chiffres sous les yeux." }
 ];
 
