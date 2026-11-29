@@ -214,7 +214,7 @@
     <div class="header-right">
       <div class="prog-wrap">
         <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
-        <div class="prog-label" id="progLabel">0 / 5 chapitres</div>
+        <div class="prog-label" id="progLabel">0 / 6 chapitres</div>
       </div>
     </div>
   </div>
@@ -273,10 +273,20 @@
         <div class="chips"><span class="chip b">Questionnaire</span><span class="chip b">Synthèse</span><span class="chip">Défi</span></div>
       </div>
     </div>
+    <div class="phase-lbl">Faire le point</div>
+    <div class="s-row">
+      <div class="card has-link wide" id="card-6" data-href="chapitre-6.html" onclick="openChapter(this)">
+        <div class="card-check-icon">✓</div>
+        <div class="card-num">Chapitre 6</div>
+        <div class="card-title">📊 Bilan du 1er trimestre</div>
+        <div class="card-detail">La météo de la classe, le jeu « C'est plus ! C'est moins ! » avec les vrais chiffres de la 6B, la parole aux délégués pour le conseil et le contrat de la classe pour le 2e trimestre.</div>
+        <div class="chips"><span class="chip b">Météo</span><span class="chip b">Plus ou moins</span><span class="chip">Contrat de classe</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="stats-row">
-    <div class="stat"><div class="stat-val">5</div><div class="stat-lbl">Chapitres prévus</div></div>
+    <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Chapitres prévus</div></div>
     <div class="stat"><div class="stat-val">1h</div><div class="stat-lbl">Par séance</div></div>
     <div class="stat"><div class="stat-val">2026-27</div><div class="stat-lbl">Année scolaire</div></div>
     <div class="stat"><div class="stat-val blue" id="statDone">0</div><div class="stat-lbl">Complétés</div></div>
@@ -287,7 +297,7 @@
   <div class="foot">Heure Bleue · 6ème B · Professeur principal</div>
 
   <script>
-    const TOTAL = 5;
+    const TOTAL = 6;
     const STATE_KEY = 'hvc_done_v1';
 
     // Clé de stockage de la fiche récap (checklist) de chaque chapitre,
@@ -297,14 +307,16 @@
       '2': 'hvc_ch2_checks_v1',
       '3': 'hvc_ch3_election_v1',
       '4': 'hvc_ch4_checks_v1',
-      '5': 'hvc_ch5_checks_v1'
+      '5': 'hvc_ch5_checks_v1',
+      '6': 'hvc_ch6_checks_v1'
     };
     const CHAPTER_HREFS = {
       '1': 'chapitre-1.html',
       '2': 'chapitre-2.html',
       '3': 'election-delegues.html',
       '4': 'chapitre-4.html',
-      '5': 'chapitre-5.html'
+      '5': 'chapitre-5.html',
+      '6': 'chapitre-6.html'
     };
 
     function loadState() {
@@ -376,6 +388,9 @@
       if (checkKey) { try { localStorage.removeItem(checkKey); } catch(e) {} }
       if (chapId === '4') {
         try { localStorage.removeItem('escape-pronote-6b-v1'); localStorage.removeItem('escape-pronote-6b-v2'); } catch(e) {}
+      }
+      if (chapId === '6') {
+        try { localStorage.removeItem('hvc_ch6_deleg_v1'); } catch(e) {}
       }
       if (chapId === '5') {
         try { localStorage.removeItem('hvc_ch5_synth_open_v1'); } catch(e) {}
