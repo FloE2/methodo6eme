@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Chapitre 6 · Bilan du 1er trimestre — Heure Bleue 6ème B</title>
+<title>Chapitre 6 · Bilan du 1er trimestre — Heure Bleue 6A · 6B</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -197,7 +197,7 @@
   .cols.thin .c-val { font-size: 11px; }
   .cols.thin + .col-lbls div { font-size: 10px; }
 
-  /* dot grid (29 élèves) */
+  /* dot grid (élèves) */
   .people { display: grid; grid-template-columns: repeat(15, 1fr); gap: 7px; max-width: 520px; }
   .person { aspect-ratio: 1; border-radius: 50%; background: var(--border); transform: scale(.4); opacity: 0; transition: transform .35s, opacity .35s, background .35s; }
   .person.on { transform: scale(1); opacity: 1; }
@@ -268,6 +268,19 @@
   .finish-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; gap: 12px; flex-wrap: wrap; }
   .finish-hint { font-size: 12.5px; color: var(--text-muted); }
 
+  /* ---------- ONGLETS CLASSES ---------- */
+  .class-tabs { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .ctab {
+    display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none;
+    font-size: 17px; font-weight: 700; color: var(--text-secondary);
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 18px;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .ctab span { font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+  .ctab:hover { border-color: var(--blue); color: var(--blue); }
+  .ctab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .ctab.active span { color: #dbe8f5; }
+
   .hidden { display: none !important; }
   .foot { text-align: center; padding: 2.5rem 0 0; font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.05em; }
 
@@ -285,27 +298,29 @@
 
   <a href="index.html" class="back-link">← Retour au sommaire</a>
 
+  <div class="class-tabs no-print" role="tablist">
+    <a class="ctab" data-c="6A" href="?classe=6A" role="tab">6A <span>M. Cosperec</span></a>
+    <a class="ctab" data-c="6B" href="?classe=6B" role="tab">6B <span>M. Eude</span></a>
+  </div>
+
   <div class="chapter-head">
     <div class="badge">Chapitre 6 · Vivre ensemble en classe</div>
-    <h1>📊 Bilan du 1er trimestre : la 6B face à ses chiffres</h1>
-    <p>Demain soir, c'est le conseil de classe. Tous vos professeurs vont parler de la 6B. Aujourd'hui, on regarde ensemble ce qu'ils voient : les résultats, l'ambiance, l'attitude du groupe. Les chiffres viennent des bulletins et de Pronote. Ensuite, on décide ensemble de ce qui doit changer au 2e trimestre.</p>
+    <h1>📊 Bilan du 1er trimestre : la <span class="cn">6B</span> face à ses chiffres</h1>
+    <p id="hIntro"></p>
     <div class="rule-note">⚠️ <strong>La règle du jour :</strong> on parle de la <strong>classe</strong>, jamais d'un élève en particulier. Aucun nom, aucun regard vers un camarade. Chacun se demande seulement : « Et moi, je fais partie de quel chiffre ? »</div>
   </div>
 
   <!-- ÉTAPE 1 · MÉTÉO -->
   <div class="section-lbl">Étape 1 · La météo de la classe</div>
   <div class="card">
-    <h2>Selon vous, quel temps fait-il dans la 6B ?</h2>
+    <h2>Selon vous, quel temps fait-il dans la <span class="cn">6B</span> ?</h2>
     <div class="sub">Vote à main levée. Chaque élève vote une seule fois et le professeur note le nombre de mains sous chaque météo.</div>
     <div class="meteo-grid" id="meteoGrid"></div>
     <div class="meteo-total" id="meteoTotal">0 vote</div>
     <div class="row-btns">
       <button class="btn" id="meteoBtn" onclick="revealMeteo()">Voir l'avis des professeurs</button>
     </div>
-    <div class="meteo-reveal hidden" id="meteoReveal">
-      <strong>Pour vos professeurs, la météo de la 6B est 🌧️ Nuageux avec averses, et l'orage approche.</strong><br>
-      Vous êtes une classe <strong>dynamique, participative et capable</strong> : c'est le soleil. Mais depuis la rentrée, vous prenez vos aises : les <strong>bavardages augmentent</strong>, les oublis s'accumulent, et <strong>novembre a été le pire mois</strong> du trimestre. On va voir les chiffres.
-    </div>
+    <div class="meteo-reveal hidden" id="meteoReveal"></div>
   </div>
 
   <!-- ÉTAPE 2 · PLUS OU MOINS -->
@@ -323,42 +338,30 @@
   </div>
 
   <!-- ÉTAPE 3 · TABLEAU DE BORD -->
-  <div class="section-lbl">Étape 3 · Le tableau de bord de la 6B</div>
+  <div class="section-lbl">Étape 3 · Le tableau de bord de la <span class="cn">6B</span></div>
   <div class="card">
     <h2>Ce qu'il faut retenir</h2>
     <div class="sub">Le bilan du trimestre en un seul coup d'œil.</div>
     <div class="two-col">
       <div class="panel good">
         <h3>✅ Nos forces</h3>
-        <ul>
-          <li>Une <b>moyenne de 14,49</b> : la classe a de bonnes capacités.</li>
-          <li>La <b>participation</b> est citée chez les <b>29 élèves sur 29</b>.</li>
-          <li>Une classe <b>dynamique</b>, volontaire et active à l'oral.</li>
-          <li>Seulement <b>9 retards</b> sur tout le trimestre.</li>
-          <li>Des réussites en <b>EPS</b> (16,52) et en <b>arts plastiques</b> (16,39).</li>
-        </ul>
+        <ul id="goodList"></ul>
       </div>
       <div class="panel bad">
         <h3>⚠️ Nos alertes</h3>
-        <ul>
-          <li><b>21 élèves sur 29</b> ont reçu un mot pour bavardage.</li>
-          <li><b>63 mots</b> dans le carnet, contre <b>8</b> encouragements.</li>
-          <li><b>14 punitions en novembre</b>, contre 2 en octobre.</li>
-          <li><b>54 oublis de matériel</b>, dont 29 en maths.</li>
-          <li><b>18 leçons non apprises</b> et <b>14 travaux non faits</b>.</li>
-        </ul>
+        <ul id="badList"></ul>
       </div>
     </div>
     <div class="multiples">
-      <div class="mini"><h4>Mots dans le carnet</h4><div class="cols" id="m1"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
-      <div class="mini"><h4>Punitions</h4><div class="cols" id="m2"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
-      <div class="mini"><h4>Oublis de matériel</h4><div class="cols" id="m3"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
+      <div class="mini"><h4 id="m1t"></h4><div class="cols" id="m1"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
+      <div class="mini"><h4 id="m2t"></h4><div class="cols" id="m2"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
+      <div class="mini"><h4 id="m3t"></h4><div class="cols" id="m3"></div><div class="col-lbls"><div>Sept.</div><div>Oct.</div><div>Nov.</div></div></div>
     </div>
-    <div class="note-small">Les chiffres de novembre s'arrêtent au 27/11 : le mois n'est même pas terminé. Octobre montre que la classe sait faire beaucoup mieux.</div>
+    <div class="note-small" id="multNote"></div>
   </div>
 
   <!-- ÉTAPE 4 · DÉLÉGUÉS -->
-  <div class="section-lbl">Étape 4 · La parole de la classe pour le conseil de demain</div>
+  <div class="section-lbl" id="delegLbl"></div>
   <div class="card print-target-wrap" id="delegCard">
     <h2>🗣️ Ce que les délégués diront au conseil de classe</h2>
     <div class="sub">La classe en discute et les délégués écrivent. Pas de noms : on parle du groupe. Pensez aussi à ce qui pourrait vous aider (place dans la classe, organisation, rappels…).</div>
@@ -373,7 +376,7 @@
   </div>
 
   <!-- ÉTAPE 5 · CONTRAT -->
-  <div class="section-lbl">Étape 5 · Fiche récap : le contrat de la 6B</div>
+  <div class="section-lbl">Étape 5 · Fiche récap : le contrat de la <span class="cn">6B</span></div>
   <div class="card">
     <h2>Nos 3 défis pour le 2e trimestre</h2>
     <div class="sub">La classe vote et le professeur coche les <strong>3 défis</strong> retenus. On fera le point ensemble à chaque Heure Bleue.</div>
@@ -381,10 +384,10 @@
     <div id="defis"></div>
 
     <div class="contract hidden" id="contract">
-      <h3>📜 Le contrat de la 6B</h3>
+      <h3>📜 Le contrat de la <span class="cn">6B</span></h3>
       <div class="c-sub">2e trimestre 2026-2027 · Bilan à chaque Heure Bleue</div>
       <ol id="contractList"></ol>
-      <div class="sign">La 6B s'engage, tous ensemble. Objectif : qu'au prochain bilan, la météo de la classe soit ☀️.</div>
+      <div class="sign">La <span class="cn">6B</span> s'engage, tous ensemble. Objectif : qu'au prochain bilan, la météo de la classe soit ☀️.</div>
     </div>
     <div class="row-btns no-print">
       <button class="btn ghost" onclick="resetDefis()">Recommencer le vote</button>
@@ -397,83 +400,235 @@
     <button class="btn" onclick="finishChapter()">Terminer le chapitre ✓</button>
   </div>
 
-  <div class="foot">Heure Bleue · 6ème B · Bilan du 1er trimestre · Sources : bulletins T1, carnets et punitions Pronote</div>
+  <div class="foot">Heure Bleue · <span class="cn">6B</span> · Bilan du 1er trimestre · Sources : bulletins T1, carnets et punitions Pronote</div>
 </div>
 
 <script>
 /* ===================== DONNÉES DE CLASSE (anonymes) ===================== */
 const COL = { blue: 'var(--blue)', red: 'var(--red)', green: 'var(--green)', amber: 'var(--amber)', grey: '#c3ced8' };
 
-const QUESTIONS = [
-  { theme: 'good', tag: '📚 Les résultats', type: 'num',
-    q: "Quelle est la moyenne générale de la classe au 1er trimestre ?", unit: '/ 20',
-    answer: 14.49, tol: 0.3, step: '0.01', display: '14,49', cap: 'de moyenne générale pour la 6B',
-    viz: { kind: 'bars', color: 'blue', unit: '', data: [['EPS',16.52],['Arts plastiques',16.39],['Anglais',14.80],['Français',14.77],['Physique-chimie',13.74],['Éduc. musicale',13.52],['Maths',13.43],['Histoire-géo',12.49]], max: 20, dec: true },
-    explain: "<strong>C'est un bon niveau !</strong> 21 élèves sur 29 ont plus de 13 de moyenne. La 6B a de vraies capacités. La matière la plus difficile pour la classe : l'histoire-géo." },
+const CLASSES = {
+  '6A': {
+    n: 30, keySuffix: '_6A',
+    intro: "Le conseil de classe approche. Tous vos professeurs vont parler de la 6A. Aujourd'hui, on regarde ensemble ce qu'ils voient : les résultats, l'ambiance, l'attitude du groupe. Les chiffres viennent des bulletins et de Pronote. Ensuite, on décide ensemble de ce qui doit changer au 2e trimestre.",
+    meteoProfs: 1,
+    meteoReveal: "<strong>Pour vos professeurs, la météo de la 6A est ⛅ Éclaircies… mais un nuage grossit.</strong><br>Vous êtes une classe <strong>agréable, dynamique et participative</strong> : presque tous vos professeurs l'écrivent. Et depuis septembre, il y a <strong>de moins en moins de mots</strong> dans le carnet. Mais les <strong>bavardages, eux, augmentent</strong> chaque mois, l'écoute reste fragile, et l'ambiance dans les couloirs inquiète. On va voir les chiffres.",
+    delegLbl: "Étape 4 · La parole de la classe pour le conseil de classe",
+    good: [
+      "Une <b>moyenne de 14,57</b> : la classe a de bonnes capacités.",
+      "La <b>participation</b> est citée chez les <b>30 élèves sur 30</b>.",
+      "Une classe <b>agréable et dynamique</b>, selon presque tous les professeurs.",
+      "<b>De moins en moins de mots</b> dans le carnet : 40, puis 33, puis 30.",
+      "Seulement <b>7 retards</b> sur tout le trimestre.",
+      "Des réussites en <b>arts plastiques</b> (16,48) et en <b>SVT</b> (15,40)."
+    ],
+    bad: [
+      "<b>21 élèves sur 30</b> ont reçu un mot pour bavardage, et les bavardages <b>augmentent</b>.",
+      "<b>18 fois</b> « bavarde dès son entrée en classe ».",
+      "<b>18 mots</b> pour chahut dans les couloirs et les rangs.",
+      "<b>49 oublis de matériel</b>, dont 25 en français.",
+      "<b>14 punitions</b> et <b>16 travaux non faits</b>."
+    ],
+    months: [
+      { t: 'Mots dans le carnet', v: [40,33,30], c: 'green' },
+      { t: 'Mots pour bavardage', v: [12,15,19], c: 'red' },
+      { t: 'Oublis de matériel', v: [18,11,20], c: 'amber' }
+    ],
+    multNote: "Les chiffres de novembre s'arrêtent au 26/11 : le mois n'est même pas terminé. Le nombre total de mots baisse, mais les bavardages et les oublis, eux, remontent.",
+    questions: [
+    { theme: 'good', tag: '📚 Les résultats', type: 'num',
+      q: "Quelle est la moyenne générale de la classe au 1er trimestre ?", unit: '/ 20',
+      answer: 14.57, tol: 0.3, step: '0.01', display: '14,57', cap: 'de moyenne générale pour la 6A',
+      viz: { kind: 'bars', color: 'blue', unit: '', data: [['Arts plastiques',16.48],['SVT',15.40],['EPS',15.18],['Physique-chimie',14.86],['Éduc. musicale',14.75],['Anglais',14.50],['Maths',14.10],['Histoire-géo',12.95],['Français',12.20]], max: 20, dec: true },
+      explain: "<strong>C'est un bon niveau !</strong> 24 élèves sur 30 ont plus de 13 de moyenne. La 6A a de vraies capacités. La matière la plus difficile pour la classe : le <strong>français</strong>. La professeure demande de mieux comprendre les consignes et de soigner l'orthographe." },
+  
+    { theme: 'good', tag: '🙋 La participation', type: 'num',
+      q: "Sur les 30 élèves, combien ont une appréciation de bulletin qui parle de leur participation ?", unit: 'élèves',
+      answer: 30, tol: 0, display: '30 / 30', cap: 'élèves : la participation est citée pour toute la classe',
+      viz: { kind: 'people', n: 30, color: 'good', legend: ['Participation citée', 'Non citée'] },
+      explain: "<strong>C'est LE point fort de la 6A.</strong> « Agréable », « dynamique », « motivée » : presque tous vos professeurs utilisent ces mots pour la classe. <span class='alert'>Mais en anglais, le professeur écrit que la parole circule mal, « au détriment des élèves les plus réservés ».</span> Participer, c'est aussi laisser parler les autres." },
+  
+    { theme: 'good', tag: '⏰ La ponctualité', type: 'num',
+      q: "Combien de retards pour TOUTE la classe sur le trimestre ?", unit: 'retards',
+      answer: 7, tol: 0, display: '7', cap: 'retards en tout, pour toute la classe, sur tout le trimestre',
+      viz: null,
+      explain: "<strong>Bravo !</strong> Ces 7 retards concernent seulement <strong>6 élèves</strong>. Les 24 autres n'ont jamais été en retard, et 8 élèves n'ont eu <strong>ni absence ni retard</strong> de tout le trimestre. La ponctualité, la 6A sait faire." },
+  
+    { theme: 'bad', tag: '📝 Le carnet Pronote', type: 'num',
+      q: "Combien de mots (observations) les professeurs ont-ils écrits dans le carnet des élèves de la 6A ce trimestre ?", unit: 'mots',
+      answer: 103, tol: 0, display: '103', cap: 'mots dans le carnet (bavardages, chahut, oublis, comportement…)',
+      viz: { kind: 'cols', color: 'green', data: [['Septembre',40],['Octobre',33],['Novembre',30]] },
+      explain: "Contre <strong>seulement 16 encouragements</strong> : <span class='alert'>pour 1 mot positif, il y a plus de 6 mots négatifs.</span> 25 élèves sur 30 ont reçu au moins un mot. <strong>Mais regardez le graphique : il y a de moins en moins de mots chaque mois.</strong> La 6A est en train de s'améliorer, c'est une vraie bonne nouvelle." },
+  
+    { theme: 'bad', tag: '🗣️ Les bavardages', type: 'num',
+      q: "Combien d'élèves de la 6A ont reçu AU MOINS UN mot pour bavardage ?", unit: 'élèves sur 30',
+      answer: 21, tol: 0, display: '21 / 30', cap: 'élèves ont reçu un mot pour bavardage',
+      viz: { kind: 'people', n: 30, hit: 21, color: 'bad', legend: ['Au moins un mot pour bavardage', 'Aucun'] },
+      explain: "<span class='alert'>7 élèves sur 10 !</span> Le bavardage n'est pas le problème de « quelques-uns » : c'est le problème du <strong>groupe</strong>. Il y a eu 46 mots pour bavardage en tout. <span class='alert'>Et c'est la seule chose qui augmente : 12 en septembre, 15 en octobre, 19 en novembre.</span>" },
+  
+    { theme: 'bad', tag: '🗣️ Les bavardages', type: 'choice',
+      q: "Dans quelle matière y a-t-il eu le PLUS de mots pour bavardage ?",
+      choices: ['Français', 'Anglais', 'Mathématiques', 'Histoire-géo'], answer: 1,
+      display: '24', cap: 'mots pour bavardage en anglais',
+      viz: { kind: 'bars', unit: '', data: [['Anglais',24,'red'],['Français',10,'red'],['Maths',6,'red'],['Histoire-géo',3,'red'],['EPS',1,'red'],['Éduc. musicale',1,'red'],['Arts plastiques',1,'red']], max: 24 },
+      explain: "Une phrase revient <strong>18 fois</strong> dans le carnet, pour <strong>16 élèves différents</strong> : « <em>Bavarde dès son entrée en classe</em> ». <span class='alert'>Le problème commence dès la porte de la salle.</span> Dans les bulletins, plusieurs professeurs demandent aussi de <strong>lever la main</strong> et d'<strong>écouter les consignes</strong>." },
+  
+    { theme: 'bad', tag: '🚶 Les couloirs et les rangs', type: 'num',
+      q: "Combien de mots ont été écrits pour du chahut ou des bousculades dans les couloirs et dans les rangs ?", unit: 'mots',
+      answer: 18, tol: 0, display: '18', cap: 'mots pour chahut ou bousculades, pour 11 élèves',
+      viz: { kind: 'bars', unit: '', data: [['Couloirs et rangs',18,'red'],['Gestes contre un camarade',7,'red']], max: 18 },
+      explain: "Et <strong>7 mots</strong> pour des gestes contre un camarade : croche-pied, objet lancé, dispute à la cantine… Après la sortie de novembre, le professeur d'histoire-géo s'est dit <strong>inquiet pour les relations entre les élèves</strong>. <span class='alert'>Une bonne classe, c'est une classe où chacun se sent bien, en cours comme dans les couloirs.</span>" },
+  
+    { theme: 'bad', tag: '⚖️ Les punitions', type: 'num',
+      q: "Combien de punitions ont été données aux élèves de la 6A ce trimestre ?", unit: 'punitions',
+      answer: 14, tol: 0, display: '14', cap: 'punitions (retenues et devoirs supplémentaires), pour 10 élèves',
+      viz: { kind: 'bars', unit: '', data: [['Devoirs supplémentaires',10,'red'],['Retenues',4,'red']], max: 10 },
+      explain: "<strong>10 devoirs supplémentaires</strong> et <strong>4 retenues</strong>, pour 10 élèves : <span class='alert'>un tiers de la classe.</span> Une punition, ce n'est jamais un hasard. C'est le résultat de plusieurs rappels qui n'ont pas été écoutés." },
+  
+    { theme: 'bad', tag: '🎒 Le matériel', type: 'num',
+      q: "Combien d'oublis de matériel ont été notés pour la 6A ce trimestre ?", unit: 'oublis',
+      answer: 49, tol: 0, display: '49', cap: 'oublis de matériel, pour 23 élèves',
+      viz: { kind: 'bars', unit: '', data: [['Français',25,'amber'],['Maths',15,'amber'],['Physique-chimie',4,'amber'],['EMC',2,'amber'],['Éduc. musicale',2,'amber'],['Histoire-géo',1,'amber']], max: 25 },
+      explain: "<span class='alert'>Plus de 3 élèves sur 4 ont oublié quelque chose.</span> La moitié des oublis sont en <strong>français</strong> (le labo de grammaire, les cahiers), puis en <strong>maths</strong> (cahier d'exercices, équerre, trousse). Et novembre est le pire mois : 20 oublis. Souvenez-vous du chapitre 1 : le sac se prépare <strong>la veille</strong>, avec l'emploi du temps." },
+  
+    { theme: 'bad', tag: '📖 Le travail à la maison', type: 'num',
+      q: "Combien de travaux NON faits ont été relevés ce trimestre ?", unit: 'travaux',
+      answer: 16, tol: 0, display: '16', cap: 'travaux non faits, pour 10 élèves',
+      viz: { kind: 'cols', color: 'red', data: [['Septembre',3],['Octobre',5],['Novembre',8]] },
+      explain: "Surtout en <strong>maths</strong> (10), puis en français (5). <span class='alert'>Et ça augmente chaque mois : 3, puis 5, puis 8.</span> Il y a aussi eu <strong>6 leçons non apprises</strong> en histoire-géo. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise, et les devoirs se notent dans l'agenda." },
+  
+    { theme: 'bad', tag: '👨‍👩‍👧 Les parents', type: 'num',
+      q: "Sur 5 mots écrits dans le carnet Pronote, combien sont lus par les parents ?", unit: 'sur 5',
+      answer: 4, tol: 0, display: '4 / 5', cap: 'mots sont lus par au moins un des deux parents (81 %)',
+      viz: { kind: 'people', n: 5, hit: 4, color: 'bad', big: true, legend: ['Lu par au moins un parent', 'Lu par aucun parent'] },
+      explain: "Chaque mot arrive sur le téléphone de vos parents, et Pronote indique au professeur <strong>qui l'a lu, et quand</strong>. <span class='alert'>Ce qui se passe en classe ne reste pas en classe.</span> Et au conseil de classe, tous vos professeurs auront ces chiffres sous les yeux." }
+  ],
+    defis: [
+    ['🤫 Entrer en classe en silence', 'Plus aucun mot « bavarde dès son entrée en classe » (18 au 1er trimestre).'],
+    ['🗣️ Faire baisser les bavardages', 'Moins de mots pour bavardage chaque mois (12, puis 15, puis 19 au 1er).'],
+    ['🚶 Des couloirs et des rangs calmes', 'Zéro mot pour chahut ou bousculade (18 au 1er trimestre).'],
+    ['🤝 Respecter chaque camarade', 'Aucun geste, aucune moquerie : chacun doit se sentir bien dans la 6A.'],
+    ['🎒 Zéro oubli en français', 'Labo de grammaire et cahiers vérifiés la veille (25 oublis au 1er).'],
+    ['✍️ Travail fait à chaque cours', 'Moins de 8 travaux non faits sur le trimestre (16 au 1er).'],
+    ['🙋 Lever la main et laisser parler les autres', 'Garder notre super participation, mais chacun son tour, y compris les plus timides.'],
+    ['⭐ Plus d\'encouragements que de mots', 'Retourner la balance : 16 encouragements contre 103 mots au 1er trimestre.']
+  ]
+  },
+  '6B': {
+    n: 29, keySuffix: '',
+    intro: "Demain soir, c'est le conseil de classe. Tous vos professeurs vont parler de la 6B. Aujourd'hui, on regarde ensemble ce qu'ils voient : les résultats, l'ambiance, l'attitude du groupe. Les chiffres viennent des bulletins et de Pronote. Ensuite, on décide ensemble de ce qui doit changer au 2e trimestre.",
+    meteoProfs: 2,
+    meteoReveal: "<strong>Pour vos professeurs, la météo de la 6B est 🌧️ Nuageux avec averses, et l'orage approche.</strong><br>Vous êtes une classe <strong>dynamique, participative et capable</strong> : c'est le soleil. Mais depuis la rentrée, vous prenez vos aises : les <strong>bavardages augmentent</strong>, les oublis s'accumulent, et <strong>novembre a été le pire mois</strong> du trimestre. On va voir les chiffres.",
+    delegLbl: "Étape 4 · La parole de la classe pour le conseil de demain",
+    good: [
+      "Une <b>moyenne de 14,49</b> : la classe a de bonnes capacités.",
+      "La <b>participation</b> est citée chez les <b>29 élèves sur 29</b>.",
+      "Une classe <b>dynamique</b>, volontaire et active à l'oral.",
+      "Seulement <b>9 retards</b> sur tout le trimestre.",
+      "Des réussites en <b>EPS</b> (16,52) et en <b>arts plastiques</b> (16,39)."
+    ],
+    bad: [
+      "<b>21 élèves sur 29</b> ont reçu un mot pour bavardage.",
+      "<b>63 mots</b> dans le carnet, contre <b>8</b> encouragements.",
+      "<b>14 punitions en novembre</b>, contre 2 en octobre.",
+      "<b>54 oublis de matériel</b>, dont 29 en maths.",
+      "<b>18 leçons non apprises</b> et <b>14 travaux non faits</b>."
+    ],
+    months: [
+      { t: 'Mots dans le carnet', v: [21,12,30], c: 'red' },
+      { t: 'Punitions', v: [3,2,14], c: 'red' },
+      { t: 'Oublis de matériel', v: [23,9,22], c: 'amber' }
+    ],
+    multNote: "Les chiffres de novembre s'arrêtent au 27/11 : le mois n'est même pas terminé. Octobre montre que la classe sait faire beaucoup mieux.",
+    questions: [
+    { theme: 'good', tag: '📚 Les résultats', type: 'num',
+      q: "Quelle est la moyenne générale de la classe au 1er trimestre ?", unit: '/ 20',
+      answer: 14.49, tol: 0.3, step: '0.01', display: '14,49', cap: 'de moyenne générale pour la 6B',
+      viz: { kind: 'bars', color: 'blue', unit: '', data: [['EPS',16.52],['Arts plastiques',16.39],['Anglais',14.80],['Français',14.77],['Physique-chimie',13.74],['Éduc. musicale',13.52],['Maths',13.43],['Histoire-géo',12.49]], max: 20, dec: true },
+      explain: "<strong>C'est un bon niveau !</strong> 21 élèves sur 29 ont plus de 13 de moyenne. La 6B a de vraies capacités. La matière la plus difficile pour la classe : l'histoire-géo." },
+  
+    { theme: 'good', tag: '🙋 La participation', type: 'num',
+      q: "Sur les 29 élèves, combien ont une appréciation de bulletin qui parle de leur participation ?", unit: 'élèves',
+      answer: 29, tol: 0, display: '29 / 29', cap: 'élèves : la participation est citée pour toute la classe',
+      viz: { kind: 'people', n: 29, color: 'good', legend: ['Participation citée', 'Non citée'] },
+      explain: "<strong>C'est LE point fort de la 6B.</strong> Vous êtes une classe vivante, qui lève la main, qui s'intéresse. Les professeurs l'écrivent dans presque toutes les matières. <span class='alert'>Mais attention : participer, ce n'est pas bavarder…</span>" },
+  
+    { theme: 'good', tag: '⏰ La ponctualité', type: 'num',
+      q: "Combien de retards pour TOUTE la classe sur le trimestre ?", unit: 'retards',
+      answer: 9, tol: 0, display: '9', cap: 'retards en tout, pour toute la classe, sur tout le trimestre',
+      viz: null,
+      explain: "<strong>Bravo !</strong> Ces 9 retards concernent seulement <strong>6 élèves</strong> (certains sont arrivés en retard plusieurs fois). Les 23 autres n'ont jamais été en retard, et 12 élèves n'ont eu <strong>ni absence ni retard</strong> de tout le trimestre. La ponctualité, la 6B sait faire." },
+  
+    { theme: 'bad', tag: '📝 Le carnet Pronote', type: 'num',
+      q: "Combien de mots (observations) les professeurs ont-ils écrits dans le carnet des élèves de la 6B ce trimestre ?", unit: 'mots',
+      answer: 63, tol: 0, display: '63', cap: 'mots dans le carnet (bavardages, agitation, comportement…)',
+      viz: { kind: 'bars', unit: '', data: [['Mots négatifs',63,'red'],['Encouragements',8,'green']], max: 63 },
+      explain: "63 mots pour signaler un problème, contre <strong>seulement 8 encouragements</strong>. <span class='alert'>Pour 1 mot positif, il y a presque 8 mots négatifs.</span> 22 élèves de la classe ont reçu au moins un mot." },
+  
+    { theme: 'bad', tag: '🗣️ Les bavardages', type: 'num',
+      q: "Combien d'élèves de la 6B ont reçu AU MOINS UN mot pour bavardage ?", unit: 'élèves sur 29',
+      answer: 21, tol: 0, display: '21 / 29', cap: 'élèves ont reçu un mot pour bavardage',
+      viz: { kind: 'people', n: 29, hit: 21, color: 'bad', legend: ['Au moins un mot pour bavardage', 'Aucun'] },
+      explain: "<span class='alert'>Presque 3 élèves sur 4 !</span> Le bavardage n'est pas le problème de « quelques-uns » : c'est le problème du <strong>groupe</strong>. Il y a eu 43 mots pour bavardage en tout." },
+  
+    { theme: 'bad', tag: '🗣️ Les bavardages', type: 'choice',
+      q: "Dans quelle matière y a-t-il eu le PLUS de mots pour bavardage ?",
+      choices: ['Anglais', 'Mathématiques', 'Français', 'Éducation musicale'], answer: 0,
+      display: '26', cap: 'mots pour bavardage en anglais',
+      viz: { kind: 'bars', unit: '', data: [['Anglais',26,'red'],['Maths',11,'red'],['Français',3,'red'],['Éduc. musicale',2,'red'],['Arts plastiques',1,'red']], max: 26 },
+      explain: "Une phrase revient <strong>24 fois</strong> dans le carnet : « <em>Bavarde dès son entrée en classe</em> ». <span class='alert'>Le problème commence dès la porte de la salle.</span> Dans les bulletins, les professeurs de <strong>SVT</strong> et d'<strong>éducation musicale</strong> parlent aussi beaucoup de bavardages et d'agitation." },
+  
+    { theme: 'bad', tag: '⚖️ Les punitions', type: 'num',
+      q: "En septembre : 3 punitions. En octobre : 2 punitions. Et en NOVEMBRE ?", unit: 'punitions',
+      answer: 14, tol: 0, display: '14', cap: 'punitions en novembre (retenues et devoirs supplémentaires)',
+      viz: { kind: 'cols', color: 'red', data: [['Septembre',3],['Octobre',2],['Novembre',14]] },
+      explain: "<span class='alert'>7 fois plus qu'en octobre !</span> Sur le trimestre, il y a eu 19 punitions : <strong>7 retenues</strong> et <strong>12 devoirs supplémentaires</strong>. Motifs : oublis de matériel, bavardages, attitude incorrecte, travail non fait, oublis de carnet. Plus vous vous sentez à l'aise au collège, plus le cadre se relâche, et ce n'est pas acceptable." },
+  
+    { theme: 'bad', tag: '📅 Une journée noire', type: 'num',
+      q: "Le mardi 17 novembre, combien de mots ont été écrits dans le carnet des élèves de la 6B, en UNE seule journée ?", unit: 'mots',
+      answer: 8, tol: 0, display: '8', cap: 'mots en une seule journée',
+      viz: { kind: 'cols', color: 'red', thin: true, hl: '17', data: [['2',1],['3',1],['6',2],['9',2],['10',1],['12',1],['13',1],['16',3],['17',8],['18',1],['19',4],['20',1],['24',1],['26',1],['27',2]] },
+      explain: "Dont <strong>6 en éducation musicale</strong> pendant un travail de groupe : « amusements inutiles », « dispersion », « malgré de nombreux rappels ». Le graphique montre tous les mots de novembre, jour par jour : <span class='alert'>il y en a presque tous les jours de classe.</span>" },
+  
+    { theme: 'bad', tag: '🎒 Le matériel', type: 'num',
+      q: "Combien d'oublis de matériel ont été notés pour la 6B ce trimestre ?", unit: 'oublis',
+      answer: 54, tol: 0, display: '54', cap: 'oublis de matériel, pour 21 élèves',
+      viz: { kind: 'bars', unit: '', data: [['Maths',29,'amber'],['Français',12,'amber'],['EMC',6,'amber'],['Physique-chimie',3,'amber'],['SVT',2,'amber'],['EPS',1,'amber'],['Histoire-géo',1,'amber']], max: 29 },
+      explain: "<span class='alert'>Presque un oubli par jour de classe.</span> Plus de la moitié sont en <strong>mathématiques</strong> (compas, cahier d'exercices, devoir maison…). Souvenez-vous du chapitre 1 : le sac se prépare <strong>la veille</strong>, avec l'emploi du temps." },
+  
+    { theme: 'bad', tag: '📖 Le travail à la maison', type: 'num',
+      q: "Combien de leçons NON apprises ont été relevées en histoire-géographie ?", unit: 'leçons',
+      answer: 18, tol: 0, display: '18', cap: 'leçons non apprises en histoire-géo, pour 13 élèves',
+      viz: { kind: 'bars', unit: '', data: [['Leçons non apprises',18,'red'],['Travaux non faits',14,'red']], max: 18 },
+      explain: "Et <strong>14 travaux non faits</strong> (surtout en maths, puis en physique-chimie et en français). La semaine dernière, dans tout le collège (les 10 classes, de la 6e à la 3e), il y a eu 4 leçons non apprises… <span class='alert'>et les 4 étaient en 6B</span>. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise." },
+  
+    { theme: 'bad', tag: '👨‍👩‍👧 Les parents', type: 'num',
+      q: "Sur 4 mots écrits dans le carnet Pronote, combien sont lus par les parents ?", unit: 'sur 4',
+      answer: 3, tol: 0, display: '3 / 4', cap: 'mots sont lus par au moins un des deux parents (73 %)',
+      viz: { kind: 'people', n: 4, hit: 3, color: 'bad', big: true, legend: ['Lu par au moins un parent', 'Lu par aucun parent'] },
+      explain: "Chaque mot arrive sur le téléphone de vos parents, et Pronote indique au professeur <strong>qui l'a lu, et quand</strong>. <span class='alert'>Ce qui se passe en classe ne reste pas en classe.</span> Et demain soir, au conseil de classe, tous vos professeurs auront ces chiffres sous les yeux." }
+  ],
+    defis: [
+    ['🤫 Entrer en classe en silence', 'Plus aucun mot « bavarde dès son entrée en classe ».'],
+    ['🗣️ Diviser les bavardages par deux', 'Moins de 20 mots pour bavardage sur tout le trimestre (43 au 1er).'],
+    ['🎒 Zéro oubli en maths', 'Compas, cahiers et devoir maison vérifiés la veille.'],
+    ['📖 Leçons apprises en histoire-géo', 'Aucune leçon non apprise sur un mois entier.'],
+    ['✍️ Travail fait à chaque cours', 'Moins de 5 travaux non faits sur le trimestre (14 au 1er).'],
+    ['🙋 Lever la main avant de parler', 'Garder notre super participation, mais chacun son tour.'],
+    ['🎵 Un groupe calme en musique et en SVT', 'Travailler en groupe sans dispersion ni « amusements inutiles ».'],
+    ['⭐ Plus d\'encouragements que de mots', 'Retourner la balance : 8 encouragements contre 63 mots au 1er trimestre.']
+  ]
+  }
+};
 
-  { theme: 'good', tag: '🙋 La participation', type: 'num',
-    q: "Sur les 29 élèves, combien ont une appréciation de bulletin qui parle de leur participation ?", unit: 'élèves',
-    answer: 29, tol: 0, display: '29 / 29', cap: 'élèves : la participation est citée pour toute la classe',
-    viz: { kind: 'people', n: 29, color: 'good', legend: ['Participation citée', 'Non citée'] },
-    explain: "<strong>C'est LE point fort de la 6B.</strong> Vous êtes une classe vivante, qui lève la main, qui s'intéresse. Les professeurs l'écrivent dans presque toutes les matières. <span class='alert'>Mais attention : participer, ce n'est pas bavarder…</span>" },
-
-  { theme: 'good', tag: '⏰ La ponctualité', type: 'num',
-    q: "Combien de retards pour TOUTE la classe sur le trimestre ?", unit: 'retards',
-    answer: 9, tol: 0, display: '9', cap: 'retards en tout, pour toute la classe, sur tout le trimestre',
-    viz: null,
-    explain: "<strong>Bravo !</strong> Ces 9 retards concernent seulement <strong>6 élèves</strong> (certains sont arrivés en retard plusieurs fois). Les 23 autres n'ont jamais été en retard, et 12 élèves n'ont eu <strong>ni absence ni retard</strong> de tout le trimestre. La ponctualité, la 6B sait faire." },
-
-  { theme: 'bad', tag: '📝 Le carnet Pronote', type: 'num',
-    q: "Combien de mots (observations) les professeurs ont-ils écrits dans le carnet des élèves de la 6B ce trimestre ?", unit: 'mots',
-    answer: 63, tol: 0, display: '63', cap: 'mots dans le carnet (bavardages, agitation, comportement…)',
-    viz: { kind: 'bars', unit: '', data: [['Mots négatifs',63,'red'],['Encouragements',8,'green']], max: 63 },
-    explain: "63 mots pour signaler un problème, contre <strong>seulement 8 encouragements</strong>. <span class='alert'>Pour 1 mot positif, il y a presque 8 mots négatifs.</span> 22 élèves de la classe ont reçu au moins un mot." },
-
-  { theme: 'bad', tag: '🗣️ Les bavardages', type: 'num',
-    q: "Combien d'élèves de la 6B ont reçu AU MOINS UN mot pour bavardage ?", unit: 'élèves sur 29',
-    answer: 21, tol: 0, display: '21 / 29', cap: 'élèves ont reçu un mot pour bavardage',
-    viz: { kind: 'people', n: 29, hit: 21, color: 'bad', legend: ['Au moins un mot pour bavardage', 'Aucun'] },
-    explain: "<span class='alert'>Presque 3 élèves sur 4 !</span> Le bavardage n'est pas le problème de « quelques-uns » : c'est le problème du <strong>groupe</strong>. Il y a eu 43 mots pour bavardage en tout." },
-
-  { theme: 'bad', tag: '🗣️ Les bavardages', type: 'choice',
-    q: "Dans quelle matière y a-t-il eu le PLUS de mots pour bavardage ?",
-    choices: ['Anglais', 'Mathématiques', 'Français', 'Éducation musicale'], answer: 0,
-    display: '26', cap: 'mots pour bavardage en anglais',
-    viz: { kind: 'bars', unit: '', data: [['Anglais',26,'red'],['Maths',11,'red'],['Français',3,'red'],['Éduc. musicale',2,'red'],['Arts plastiques',1,'red']], max: 26 },
-    explain: "Une phrase revient <strong>24 fois</strong> dans le carnet : « <em>Bavarde dès son entrée en classe</em> ». <span class='alert'>Le problème commence dès la porte de la salle.</span> Dans les bulletins, les professeurs de <strong>SVT</strong> et d'<strong>éducation musicale</strong> parlent aussi beaucoup de bavardages et d'agitation." },
-
-  { theme: 'bad', tag: '⚖️ Les punitions', type: 'num',
-    q: "En septembre : 3 punitions. En octobre : 2 punitions. Et en NOVEMBRE ?", unit: 'punitions',
-    answer: 14, tol: 0, display: '14', cap: 'punitions en novembre (retenues et devoirs supplémentaires)',
-    viz: { kind: 'cols', color: 'red', data: [['Septembre',3],['Octobre',2],['Novembre',14]] },
-    explain: "<span class='alert'>7 fois plus qu'en octobre !</span> Sur le trimestre, il y a eu 19 punitions : <strong>7 retenues</strong> et <strong>12 devoirs supplémentaires</strong>. Motifs : oublis de matériel, bavardages, attitude incorrecte, travail non fait, oublis de carnet. Plus vous vous sentez à l'aise au collège, plus le cadre se relâche, et ce n'est pas acceptable." },
-
-  { theme: 'bad', tag: '📅 Une journée noire', type: 'num',
-    q: "Le mardi 17 novembre, combien de mots ont été écrits dans le carnet des élèves de la 6B, en UNE seule journée ?", unit: 'mots',
-    answer: 8, tol: 0, display: '8', cap: 'mots en une seule journée',
-    viz: { kind: 'cols', color: 'red', thin: true, hl: '17', data: [['2',1],['3',1],['6',2],['9',2],['10',1],['12',1],['13',1],['16',3],['17',8],['18',1],['19',4],['20',1],['24',1],['26',1],['27',2]] },
-    explain: "Dont <strong>6 en éducation musicale</strong> pendant un travail de groupe : « amusements inutiles », « dispersion », « malgré de nombreux rappels ». Le graphique montre tous les mots de novembre, jour par jour : <span class='alert'>il y en a presque tous les jours de classe.</span>" },
-
-  { theme: 'bad', tag: '🎒 Le matériel', type: 'num',
-    q: "Combien d'oublis de matériel ont été notés pour la 6B ce trimestre ?", unit: 'oublis',
-    answer: 54, tol: 0, display: '54', cap: 'oublis de matériel, pour 21 élèves',
-    viz: { kind: 'bars', unit: '', data: [['Maths',29,'amber'],['Français',12,'amber'],['EMC',6,'amber'],['Physique-chimie',3,'amber'],['SVT',2,'amber'],['EPS',1,'amber'],['Histoire-géo',1,'amber']], max: 29 },
-    explain: "<span class='alert'>Presque un oubli par jour de classe.</span> Plus de la moitié sont en <strong>mathématiques</strong> (compas, cahier d'exercices, devoir maison…). Souvenez-vous du chapitre 1 : le sac se prépare <strong>la veille</strong>, avec l'emploi du temps." },
-
-  { theme: 'bad', tag: '📖 Le travail à la maison', type: 'num',
-    q: "Combien de leçons NON apprises ont été relevées en histoire-géographie ?", unit: 'leçons',
-    answer: 18, tol: 0, display: '18', cap: 'leçons non apprises en histoire-géo, pour 13 élèves',
-    viz: { kind: 'bars', unit: '', data: [['Leçons non apprises',18,'red'],['Travaux non faits',14,'red']], max: 18 },
-    explain: "Et <strong>14 travaux non faits</strong> (surtout en maths, puis en physique-chimie et en français). La semaine dernière, dans tout le collège (les 10 classes, de la 6e à la 3e), il y a eu 4 leçons non apprises… <span class='alert'>et les 4 étaient en 6B</span>. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise." },
-
-  { theme: 'bad', tag: '👨‍👩‍👧 Les parents', type: 'num',
-    q: "Sur 4 mots écrits dans le carnet Pronote, combien sont lus par les parents ?", unit: 'sur 4',
-    answer: 3, tol: 0, display: '3 / 4', cap: 'mots sont lus par au moins un des deux parents (73 %)',
-    viz: { kind: 'people', n: 4, hit: 3, color: 'bad', big: true, legend: ['Lu par au moins un parent', 'Lu par aucun parent'] },
-    explain: "Chaque mot arrive sur le téléphone de vos parents, et Pronote indique au professeur <strong>qui l'a lu, et quand</strong>. <span class='alert'>Ce qui se passe en classe ne reste pas en classe.</span> Et demain soir, au conseil de classe, tous vos professeurs auront ces chiffres sous les yeux." }
-];
-
-const MONTHS = { obs: [21,12,30], pun: [3,2,14], oub: [23,9,22] };
+/* Classe affichée : ?classe=6A ou 6B, sinon la dernière ouverte sur cet ordinateur, sinon 6B */
+let CUR = new URLSearchParams(location.search).get('classe');
+if (!CLASSES[CUR]) { try { CUR = localStorage.getItem('hvc_ch6_classe'); } catch (e) {} }
+if (!CLASSES[CUR]) CUR = '6B';
+try { localStorage.setItem('hvc_ch6_classe', CUR); } catch (e) {}
+const K = CLASSES[CUR];
+const QUESTIONS = K.questions;
+const DEFIS = K.defis;
 
 /* ===================== MÉTÉO ===================== */
 const METEO = [
@@ -487,16 +642,16 @@ function buildMeteo() {
   g.innerHTML = METEO.map((m, i) => `
     <div class="meteo-item" id="met${i}">
       <div class="emo">${m.emo}</div><div class="lbl">${m.lbl}</div><div class="desc">${m.desc}</div>
-      <input type="number" min="0" max="29" value="0" oninput="meteoTotal()">
+      <input type="number" min="0" max="${K.n}" value="0" oninput="meteoTotal()">
     </div>`).join('');
 }
 function meteoTotal() {
   let t = 0; document.querySelectorAll('#meteoGrid input').forEach(i => t += (+i.value || 0));
-  document.getElementById('meteoTotal').textContent = t + (t > 1 ? ' votes' : ' vote') + ' / 29';
+  document.getElementById('meteoTotal').textContent = t + (t > 1 ? ' votes' : ' vote') + ' / ' + K.n;
 }
 function revealMeteo() {
-  document.getElementById('met2').classList.add('profs');
-  document.getElementById('meteoReveal').classList.remove('hidden');
+  document.getElementById('met' + K.meteoProfs).classList.add('profs');
+  const r = document.getElementById('meteoReveal'); r.innerHTML = K.meteoReveal; r.classList.remove('hidden');
   document.getElementById('meteoBtn').disabled = true;
 }
 
@@ -655,7 +810,7 @@ function animateMultiples() {
 }
 
 /* ===================== DÉLÉGUÉS ===================== */
-const DELEG_KEY = 'hvc_ch6_deleg_v1';
+const DELEG_KEY = 'hvc_ch6_deleg_v1' + K.keySuffix;
 function loadDeleg() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(DELEG_KEY) || '{}'); } catch (e) {}
   ['dg1', 'dg2', 'dg3'].forEach(id => {
@@ -665,17 +820,8 @@ function loadDeleg() {
 }
 
 /* ===================== DÉFIS / CONTRAT ===================== */
-const DEFIS = [
-  ['🤫 Entrer en classe en silence', 'Plus aucun mot « bavarde dès son entrée en classe ».'],
-  ['🗣️ Diviser les bavardages par deux', 'Moins de 20 mots pour bavardage sur tout le trimestre (43 au 1er).'],
-  ['🎒 Zéro oubli en maths', 'Compas, cahiers et devoir maison vérifiés la veille.'],
-  ['📖 Leçons apprises en histoire-géo', 'Aucune leçon non apprise sur un mois entier.'],
-  ['✍️ Travail fait à chaque cours', 'Moins de 5 travaux non faits sur le trimestre (14 au 1er).'],
-  ['🙋 Lever la main avant de parler', 'Garder notre super participation, mais chacun son tour.'],
-  ['🎵 Un groupe calme en musique et en SVT', 'Travailler en groupe sans dispersion ni « amusements inutiles ».'],
-  ['⭐ Plus d\'encouragements que de mots', 'Retourner la balance : 8 encouragements contre 63 mots au 1er trimestre.']
-];
-const DEFI_KEY = 'hvc_ch6_checks_v1';
+/* DEFIS : voir CLASSES plus haut */
+const DEFI_KEY = 'hvc_ch6_checks_v1' + K.keySuffix;
 let chosen = [];
 function loadDefis() { try { chosen = JSON.parse(localStorage.getItem(DEFI_KEY) || '[]'); } catch (e) { chosen = []; } renderDefis(); }
 function saveDefis() { try { localStorage.setItem(DEFI_KEY, JSON.stringify(chosen)); } catch (e) {} }
@@ -710,9 +856,20 @@ function printBlock(id) {
 }
 function finishChapter() { window.location.href = 'index.html?done=6'; }
 
+function applyClass() {
+  document.title = 'Chapitre 6 · Bilan du 1er trimestre — Heure Bleue ' + CUR;
+  document.querySelectorAll('.cn').forEach(e => e.textContent = CUR);
+  document.querySelectorAll('.ctab').forEach(a => a.classList.toggle('active', a.dataset.c === CUR));
+  document.getElementById('hIntro').textContent = K.intro;
+  document.getElementById('delegLbl').textContent = K.delegLbl;
+  document.getElementById('goodList').innerHTML = K.good.map(x => '<li>' + x + '</li>').join('');
+  document.getElementById('badList').innerHTML = K.bad.map(x => '<li>' + x + '</li>').join('');
+  document.getElementById('multNote').textContent = K.multNote;
+}
+
 window.addEventListener('load', () => {
-  buildMeteo(); renderQ(); loadDeleg(); loadDefis();
-  miniCols('m1', MONTHS.obs, 'red'); miniCols('m2', MONTHS.pun, 'red'); miniCols('m3', MONTHS.oub, 'amber');
+  applyClass(); buildMeteo(); renderQ(); loadDeleg(); loadDefis();
+  K.months.forEach((m, i) => { document.getElementById('m' + (i + 1) + 't').textContent = m.t; miniCols('m' + (i + 1), m.v, m.c); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) animateMultiples(); }), { threshold: 0.4 });
   io.observe(document.querySelector('.multiples'));
 });
