@@ -280,6 +280,14 @@
   .ctab:hover { border-color: var(--blue); color: var(--blue); }
   .ctab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
   .ctab.active span { color: #dbe8f5; }
+  #lock6A { position: fixed; inset: 0; z-index: 1000; background: var(--bg, #f4f7fb); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .lock-box { background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.12); padding: 2rem 2.2rem; max-width: 360px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: .8rem; align-items: center; }
+  .lock-box h2 { margin: 0; }
+  .lock-box p { margin: 0; color: var(--text-muted); font-size: 14.5px; line-height: 1.45; }
+  .lock-ico { font-size: 40px; }
+  #lockCode { font-size: 24px; letter-spacing: 6px; text-align: center; width: 160px; padding: .5rem; border: 2px solid var(--border, #ccd); border-radius: 10px; }
+  .lock-msg { min-height: 1.2em; color: var(--red, #c0392b); font-weight: 600; font-size: 14px; }
+  .lock-box a { font-size: 13.5px; color: var(--text-muted); }
 
   .hidden { display: none !important; }
   .foot { text-align: center; padding: 2.5rem 0 0; font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.05em; }
@@ -299,7 +307,7 @@
   <a href="index.html" class="back-link">← Retour au sommaire</a>
 
   <div class="class-tabs no-print" role="tablist">
-    <a class="ctab" data-c="6A" href="?classe=6A" role="tab">6A <span>M. Cosperec</span></a>
+    <a class="ctab" data-c="6A" href="?classe=6A" role="tab">🔒 6A <span>M. Cosperec</span></a>
     <a class="ctab" data-c="6B" href="?classe=6B" role="tab">6B <span>M. Eude</span></a>
   </div>
 
@@ -407,113 +415,9 @@
 /* ===================== DONNÉES DE CLASSE (anonymes) ===================== */
 const COL = { blue: 'var(--blue)', red: 'var(--red)', green: 'var(--green)', amber: 'var(--amber)', grey: '#c3ced8' };
 
+/* Les données de la 6A sont chiffrées : elles ne s'affichent qu'avec le code. */
+const ENC_6A = { salt: 'WyWHtSXkfohjG1mA76KH4Q==', iv: 'rkwGurYt1HqwxpWV', ct: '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' };
 const CLASSES = {
-  '6A': {
-    n: 30, keySuffix: '_6A',
-    intro: "Le conseil de classe approche. Tous vos professeurs vont parler de la 6A. Aujourd'hui, on regarde ensemble ce qu'ils voient : les résultats, l'ambiance, l'attitude du groupe. Les chiffres viennent des bulletins et de Pronote. Ensuite, on décide ensemble de ce qui doit changer au 2e trimestre.",
-    meteoProfs: 1,
-    meteoReveal: "<strong>Pour vos professeurs, la météo de la 6A est ⛅ Éclaircies… mais un nuage grossit.</strong><br>Vous êtes une classe <strong>agréable, dynamique et participative</strong> : presque tous vos professeurs l'écrivent. Et depuis septembre, il y a <strong>de moins en moins de mots</strong> dans le carnet. Mais les <strong>bavardages, eux, augmentent</strong> chaque mois, l'écoute reste fragile, et l'ambiance dans les couloirs inquiète. On va voir les chiffres.",
-    delegLbl: "Étape 4 · La parole de la classe pour le conseil de classe",
-    good: [
-      "Une <b>moyenne de 14,57</b> : la classe a de bonnes capacités.",
-      "La <b>participation</b> est citée chez les <b>30 élèves sur 30</b>.",
-      "Une classe <b>agréable et dynamique</b>, selon presque tous les professeurs.",
-      "<b>De moins en moins de mots</b> dans le carnet : 40, puis 33, puis 30.",
-      "Seulement <b>7 retards</b> sur tout le trimestre.",
-      "Des réussites en <b>arts plastiques</b> (16,48) et en <b>SVT</b> (15,40)."
-    ],
-    bad: [
-      "<b>21 élèves sur 30</b> ont reçu un mot pour bavardage, et les bavardages <b>augmentent</b>.",
-      "<b>18 fois</b> « bavarde dès son entrée en classe ».",
-      "<b>18 mots</b> pour chahut dans les couloirs et les rangs.",
-      "<b>49 oublis de matériel</b>, dont 25 en français.",
-      "<b>14 punitions</b> et <b>16 travaux non faits</b>."
-    ],
-    months: [
-      { t: 'Mots dans le carnet', v: [40,33,30], c: 'green' },
-      { t: 'Mots pour bavardage', v: [12,15,19], c: 'red' },
-      { t: 'Oublis de matériel', v: [18,11,20], c: 'amber' }
-    ],
-    multNote: "Les chiffres de novembre s'arrêtent au 26/11 : le mois n'est même pas terminé. Le nombre total de mots baisse, mais les bavardages et les oublis, eux, remontent.",
-    questions: [
-    { theme: 'good', tag: '📚 Les résultats', type: 'num',
-      q: "Quelle est la moyenne générale de la classe au 1er trimestre ?", unit: '/ 20',
-      answer: 14.57, tol: 0.3, step: '0.01', display: '14,57', cap: 'de moyenne générale pour la 6A',
-      viz: { kind: 'bars', color: 'blue', unit: '', data: [['Arts plastiques',16.48],['SVT',15.40],['EPS',15.18],['Physique-chimie',14.86],['Éduc. musicale',14.75],['Anglais',14.50],['Maths',14.10],['Histoire-géo',12.95],['Français',12.20]], max: 20, dec: true },
-      explain: "<strong>C'est un bon niveau !</strong> 24 élèves sur 30 ont plus de 13 de moyenne. La 6A a de vraies capacités. La matière la plus difficile pour la classe : le <strong>français</strong>. La professeure demande de mieux comprendre les consignes et de soigner l'orthographe." },
-  
-    { theme: 'good', tag: '🙋 La participation', type: 'num',
-      q: "Sur les 30 élèves, combien ont une appréciation de bulletin qui parle de leur participation ?", unit: 'élèves',
-      answer: 30, tol: 0, display: '30 / 30', cap: 'élèves : la participation est citée pour toute la classe',
-      viz: { kind: 'people', n: 30, color: 'good', legend: ['Participation citée', 'Non citée'] },
-      explain: "<strong>C'est LE point fort de la 6A.</strong> « Agréable », « dynamique », « motivée » : presque tous vos professeurs utilisent ces mots pour la classe. <span class='alert'>Mais en anglais, le professeur écrit que la parole circule mal, « au détriment des élèves les plus réservés ».</span> Participer, c'est aussi laisser parler les autres." },
-  
-    { theme: 'good', tag: '⏰ La ponctualité', type: 'num',
-      q: "Combien de retards pour TOUTE la classe sur le trimestre ?", unit: 'retards',
-      answer: 7, tol: 0, display: '7', cap: 'retards en tout, pour toute la classe, sur tout le trimestre',
-      viz: null,
-      explain: "<strong>Bravo !</strong> Ces 7 retards concernent seulement <strong>6 élèves</strong>. Les 24 autres n'ont jamais été en retard, et 8 élèves n'ont eu <strong>ni absence ni retard</strong> de tout le trimestre. La ponctualité, la 6A sait faire." },
-  
-    { theme: 'bad', tag: '📝 Le carnet Pronote', type: 'num',
-      q: "Combien de mots (observations) les professeurs ont-ils écrits dans le carnet des élèves de la 6A ce trimestre ?", unit: 'mots',
-      answer: 103, tol: 0, display: '103', cap: 'mots dans le carnet (bavardages, chahut, oublis, comportement…)',
-      viz: { kind: 'cols', color: 'green', data: [['Septembre',40],['Octobre',33],['Novembre',30]] },
-      explain: "Contre <strong>seulement 16 encouragements</strong> : <span class='alert'>pour 1 mot positif, il y a plus de 6 mots négatifs.</span> 25 élèves sur 30 ont reçu au moins un mot. <strong>Mais regardez le graphique : il y a de moins en moins de mots chaque mois.</strong> La 6A est en train de s'améliorer, c'est une vraie bonne nouvelle." },
-  
-    { theme: 'bad', tag: '🗣️ Les bavardages', type: 'num',
-      q: "Combien d'élèves de la 6A ont reçu AU MOINS UN mot pour bavardage ?", unit: 'élèves sur 30',
-      answer: 21, tol: 0, display: '21 / 30', cap: 'élèves ont reçu un mot pour bavardage',
-      viz: { kind: 'people', n: 30, hit: 21, color: 'bad', legend: ['Au moins un mot pour bavardage', 'Aucun'] },
-      explain: "<span class='alert'>7 élèves sur 10 !</span> Le bavardage n'est pas le problème de « quelques-uns » : c'est le problème du <strong>groupe</strong>. Il y a eu 46 mots pour bavardage en tout. <span class='alert'>Et c'est la seule chose qui augmente : 12 en septembre, 15 en octobre, 19 en novembre.</span>" },
-  
-    { theme: 'bad', tag: '🗣️ Les bavardages', type: 'choice',
-      q: "Dans quelle matière y a-t-il eu le PLUS de mots pour bavardage ?",
-      choices: ['Français', 'Anglais', 'Mathématiques', 'Histoire-géo'], answer: 1,
-      display: '24', cap: 'mots pour bavardage en anglais',
-      viz: { kind: 'bars', unit: '', data: [['Anglais',24,'red'],['Français',10,'red'],['Maths',6,'red'],['Histoire-géo',3,'red'],['EPS',1,'red'],['Éduc. musicale',1,'red'],['Arts plastiques',1,'red']], max: 24 },
-      explain: "Une phrase revient <strong>18 fois</strong> dans le carnet, pour <strong>16 élèves différents</strong> : « <em>Bavarde dès son entrée en classe</em> ». <span class='alert'>Le problème commence dès la porte de la salle.</span> Dans les bulletins, plusieurs professeurs demandent aussi de <strong>lever la main</strong> et d'<strong>écouter les consignes</strong>." },
-  
-    { theme: 'bad', tag: '🚶 Les couloirs et les rangs', type: 'num',
-      q: "Combien de mots ont été écrits pour du chahut ou des bousculades dans les couloirs et dans les rangs ?", unit: 'mots',
-      answer: 18, tol: 0, display: '18', cap: 'mots pour chahut ou bousculades, pour 11 élèves',
-      viz: { kind: 'bars', unit: '', data: [['Couloirs et rangs',18,'red'],['Gestes contre un camarade',7,'red']], max: 18 },
-      explain: "Et <strong>7 mots</strong> pour des gestes contre un camarade : croche-pied, objet lancé, dispute à la cantine… Après la sortie de novembre, le professeur d'histoire-géo s'est dit <strong>inquiet pour les relations entre les élèves</strong>. <span class='alert'>Une bonne classe, c'est une classe où chacun se sent bien, en cours comme dans les couloirs.</span>" },
-  
-    { theme: 'bad', tag: '⚖️ Les punitions', type: 'num',
-      q: "Combien de punitions ont été données aux élèves de la 6A ce trimestre ?", unit: 'punitions',
-      answer: 14, tol: 0, display: '14', cap: 'punitions (retenues et devoirs supplémentaires), pour 10 élèves',
-      viz: { kind: 'bars', unit: '', data: [['Devoirs supplémentaires',10,'red'],['Retenues',4,'red']], max: 10 },
-      explain: "<strong>10 devoirs supplémentaires</strong> et <strong>4 retenues</strong>, pour 10 élèves : <span class='alert'>un tiers de la classe.</span> Une punition, ce n'est jamais un hasard. C'est le résultat de plusieurs rappels qui n'ont pas été écoutés." },
-  
-    { theme: 'bad', tag: '🎒 Le matériel', type: 'num',
-      q: "Combien d'oublis de matériel ont été notés pour la 6A ce trimestre ?", unit: 'oublis',
-      answer: 49, tol: 0, display: '49', cap: 'oublis de matériel, pour 23 élèves',
-      viz: { kind: 'bars', unit: '', data: [['Français',25,'amber'],['Maths',15,'amber'],['Physique-chimie',4,'amber'],['EMC',2,'amber'],['Éduc. musicale',2,'amber'],['Histoire-géo',1,'amber']], max: 25 },
-      explain: "<span class='alert'>Plus de 3 élèves sur 4 ont oublié quelque chose.</span> La moitié des oublis sont en <strong>français</strong> (le labo de grammaire, les cahiers), puis en <strong>maths</strong> (cahier d'exercices, équerre, trousse). Et novembre est le pire mois : 20 oublis. Souvenez-vous du chapitre 1 : le sac se prépare <strong>la veille</strong>, avec l'emploi du temps." },
-  
-    { theme: 'bad', tag: '📖 Le travail à la maison', type: 'num',
-      q: "Combien de travaux NON faits ont été relevés ce trimestre ?", unit: 'travaux',
-      answer: 16, tol: 0, display: '16', cap: 'travaux non faits, pour 10 élèves',
-      viz: { kind: 'cols', color: 'red', data: [['Septembre',3],['Octobre',5],['Novembre',8]] },
-      explain: "Surtout en <strong>maths</strong> (10), puis en français (5). <span class='alert'>Et ça augmente chaque mois : 3, puis 5, puis 8.</span> Il y a aussi eu <strong>6 leçons non apprises</strong> en histoire-géo. Souvenez-vous du chapitre 5 : apprendre une leçon, ça s'organise, et les devoirs se notent dans l'agenda." },
-  
-    { theme: 'bad', tag: '👨‍👩‍👧 Les parents', type: 'num',
-      q: "Sur 5 mots écrits dans le carnet Pronote, combien sont lus par les parents ?", unit: 'sur 5',
-      answer: 4, tol: 0, display: '4 / 5', cap: 'mots sont lus par au moins un des deux parents (81 %)',
-      viz: { kind: 'people', n: 5, hit: 4, color: 'bad', big: true, legend: ['Lu par au moins un parent', 'Lu par aucun parent'] },
-      explain: "Chaque mot arrive sur le téléphone de vos parents, et Pronote indique au professeur <strong>qui l'a lu, et quand</strong>. <span class='alert'>Ce qui se passe en classe ne reste pas en classe.</span> Et au conseil de classe, tous vos professeurs auront ces chiffres sous les yeux." }
-  ],
-    defis: [
-    ['🤫 Entrer en classe en silence', 'Plus aucun mot « bavarde dès son entrée en classe » (18 au 1er trimestre).'],
-    ['🗣️ Faire baisser les bavardages', 'Moins de mots pour bavardage chaque mois (12, puis 15, puis 19 au 1er).'],
-    ['🚶 Des couloirs et des rangs calmes', 'Zéro mot pour chahut ou bousculade (18 au 1er trimestre).'],
-    ['🤝 Respecter chaque camarade', 'Aucun geste, aucune moquerie : chacun doit se sentir bien dans la 6A.'],
-    ['🎒 Zéro oubli en français', 'Labo de grammaire et cahiers vérifiés la veille (25 oublis au 1er).'],
-    ['✍️ Travail fait à chaque cours', 'Moins de 8 travaux non faits sur le trimestre (16 au 1er).'],
-    ['🙋 Lever la main et laisser parler les autres', 'Garder notre super participation, mais chacun son tour, y compris les plus timides.'],
-    ['⭐ Plus d\'encouragements que de mots', 'Retourner la balance : 16 encouragements contre 103 mots au 1er trimestre.']
-  ]
-  },
   '6B': {
     n: 29, keySuffix: '',
     intro: "Demain soir, c'est le conseil de classe. Tous vos professeurs vont parler de la 6B. Aujourd'hui, on regarde ensemble ce qu'ils voient : les résultats, l'ambiance, l'attitude du groupe. Les chiffres viennent des bulletins et de Pronote. Ensuite, on décide ensemble de ce qui doit changer au 2e trimestre.",
@@ -621,14 +525,51 @@ const CLASSES = {
   }
 };
 
-/* Classe affichée : ?classe=6A ou 6B, sinon la dernière ouverte sur cet ordinateur, sinon 6B */
+/* Classe affichée : ?classe=6A (avec code) ou 6B, sinon la dernière ouverte sur cet ordinateur, sinon 6B */
 let CUR = new URLSearchParams(location.search).get('classe');
-if (!CLASSES[CUR]) { try { CUR = localStorage.getItem('hvc_ch6_classe'); } catch (e) {} }
-if (!CLASSES[CUR]) CUR = '6B';
-try { localStorage.setItem('hvc_ch6_classe', CUR); } catch (e) {}
-const K = CLASSES[CUR];
-const QUESTIONS = K.questions;
-const DEFIS = K.defis;
+if (CUR !== '6A' && CUR !== '6B') { try { CUR = localStorage.getItem('hvc_ch6_classe'); } catch (e) {} }
+if (CUR !== '6A' && CUR !== '6B') CUR = '6B';
+let K, QUESTIONS, DEFIS;
+
+/* Déverrouillage de la 6A */
+const fromB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function unlock6A(code) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: fromB64(ENC_6A.salt), iterations: 250000, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(ENC_6A.iv) }, key, fromB64(ENC_6A.ct));
+  CLASSES['6A'] = JSON.parse(new TextDecoder().decode(pt));
+}
+async function tryCode(ev) {
+  if (ev) ev.preventDefault();
+  const inp = document.getElementById('lockCode'), msg = document.getElementById('lockMsg'), btn = document.getElementById('lockBtn');
+  btn.disabled = true; msg.textContent = 'Vérification…';
+  try {
+    await unlock6A(inp.value.trim());
+    try { sessionStorage.setItem('hvc_ch6_code', inp.value.trim()); } catch (e) {}
+    document.getElementById('lock6A').remove();
+    startPage();
+  } catch (e) {
+    msg.textContent = 'Code incorrect.'; inp.value = ''; inp.focus(); btn.disabled = false;
+  }
+  return false;
+}
+function showLock() {
+  const d = document.createElement('div');
+  d.id = 'lock6A';
+  d.innerHTML = `<form class="lock-box" onsubmit="return tryCode(event)">
+      <div class="lock-ico">🔒</div>
+      <h2>Bilan de la 6A</h2>
+      <p>Cette page est réservée à la classe de M.&nbsp;Cosperec.<br>Entre le code pour l'ouvrir.</p>
+      <input id="lockCode" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Code" required>
+      <button class="btn" id="lockBtn" type="submit">Ouvrir</button>
+      <div id="lockMsg" class="lock-msg"></div>
+      <a href="?classe=6B">← Revenir à la 6B</a>
+    </form>`;
+  document.body.appendChild(d);
+  setTimeout(() => document.getElementById('lockCode').focus(), 50);
+}
 
 /* ===================== MÉTÉO ===================== */
 const METEO = [
@@ -810,7 +751,7 @@ function animateMultiples() {
 }
 
 /* ===================== DÉLÉGUÉS ===================== */
-const DELEG_KEY = 'hvc_ch6_deleg_v1' + K.keySuffix;
+let DELEG_KEY;
 function loadDeleg() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(DELEG_KEY) || '{}'); } catch (e) {}
   ['dg1', 'dg2', 'dg3'].forEach(id => {
@@ -821,7 +762,7 @@ function loadDeleg() {
 
 /* ===================== DÉFIS / CONTRAT ===================== */
 /* DEFIS : voir CLASSES plus haut */
-const DEFI_KEY = 'hvc_ch6_checks_v1' + K.keySuffix;
+let DEFI_KEY;
 let chosen = [];
 function loadDefis() { try { chosen = JSON.parse(localStorage.getItem(DEFI_KEY) || '[]'); } catch (e) { chosen = []; } renderDefis(); }
 function saveDefis() { try { localStorage.setItem(DEFI_KEY, JSON.stringify(chosen)); } catch (e) {} }
@@ -867,11 +808,23 @@ function applyClass() {
   document.getElementById('multNote').textContent = K.multNote;
 }
 
-window.addEventListener('load', () => {
+function startPage() {
+  try { localStorage.setItem('hvc_ch6_classe', CUR); } catch (e) {}
+  K = CLASSES[CUR]; QUESTIONS = K.questions; DEFIS = K.defis;
+  DELEG_KEY = 'hvc_ch6_deleg_v1' + K.keySuffix; DEFI_KEY = 'hvc_ch6_checks_v1' + K.keySuffix;
   applyClass(); buildMeteo(); renderQ(); loadDeleg(); loadDefis();
   K.months.forEach((m, i) => { document.getElementById('m' + (i + 1) + 't').textContent = m.t; miniCols('m' + (i + 1), m.v, m.c); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) animateMultiples(); }), { threshold: 0.4 });
   io.observe(document.querySelector('.multiples'));
+}
+
+window.addEventListener('load', async () => {
+  if (CUR === '6A') {
+    let saved = null; try { saved = sessionStorage.getItem('hvc_ch6_code'); } catch (e) {}
+    if (saved) { try { await unlock6A(saved); startPage(); return; } catch (e) {} }
+    showLock(); return;
+  }
+  startPage();
 });
 </script>
 </body>
