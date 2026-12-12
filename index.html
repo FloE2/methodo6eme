@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Heure Bleue 6ème B · Apprendre à apprendre</title>
+<meta name="claude:search" content="Sommaire d'une appli d'heure de vie de classe de 6ème : une carte par chapitre (organisation, emploi du temps, délégués, Pronote, apprendre une leçon, bilan, concours porte de Noël), avec une barre de progression.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -214,7 +215,7 @@
     <div class="header-right">
       <div class="prog-wrap">
         <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
-        <div class="prog-label" id="progLabel">0 / 6 chapitres</div>
+        <div class="prog-label" id="progLabel">0 / 8 chapitres</div>
       </div>
     </div>
   </div>
@@ -284,11 +285,22 @@
       </div>
     </div>
 
+    <div class="phase-lbl">Projet de classe</div>
+    <div class="s-row">
+      <div class="card has-link wide" id="card-7" data-href="chapitre-7.html" onclick="openChapter(this)">
+        <div class="card-check-icon">✓</div>
+        <div class="card-num">Chapitre 7</div>
+        <div class="card-title">🎄 Concours Porte de Noël</div>
+        <div class="card-detail">Séance du lundi 14 décembre (midi + Heure bleue) consacrée au concours de la plus belle porte de Noël : choisir un thème, se répartir en équipes et décorer la porte de la classe avant le passage du jury.</div>
+        <div class="chips"><span class="chip b">Idées de déco</span><span class="chip b">Vote du thème</span><span class="chip">Projet d'équipe</span></div>
+      </div>
+    </div>
+
     <div class="phase-lbl">Apprendre à apprendre</div>
     <div class="s-row">
-      <div class="card soon wide" id="card-7" title="Chapitre en préparation">
+      <div class="card soon wide" id="card-8" title="Chapitre en préparation">
         <div class="card-check-icon">✓</div>
-        <div class="card-num">Chapitre 7 · bientôt</div>
+        <div class="card-num">Chapitre 8 · bientôt</div>
         <div class="card-title">📝 Apprendre à faire une fiche de révision</div>
         <div class="card-detail">Choisir l'essentiel d'une leçon, trouver les mots-clés, ajouter un schéma et des couleurs, écrire ses questions au dos… puis s'en servir pour se tester.</div>
         <div class="chips"><span class="chip b">Atelier</span><span class="chip b">Avant / après</span><span class="chip">Ma fiche</span></div>
@@ -297,7 +309,7 @@
   </div>
 
   <div class="stats-row">
-    <div class="stat"><div class="stat-val">7</div><div class="stat-lbl">Chapitres prévus</div></div>
+    <div class="stat"><div class="stat-val">8</div><div class="stat-lbl">Chapitres prévus</div></div>
     <div class="stat"><div class="stat-val">1h</div><div class="stat-lbl">Par séance</div></div>
     <div class="stat"><div class="stat-val">2026-27</div><div class="stat-lbl">Année scolaire</div></div>
     <div class="stat"><div class="stat-val blue" id="statDone">0</div><div class="stat-lbl">Complétés</div></div>
@@ -308,7 +320,7 @@
   <div class="foot">Heure Bleue · 6ème B · Professeur principal</div>
 
   <script>
-    const TOTAL = 7;
+    const TOTAL = 8;
     const STATE_KEY = 'hvc_done_v1';
 
     // Clé de stockage de la fiche récap (checklist) de chaque chapitre,
@@ -319,7 +331,8 @@
       '3': 'hvc_ch3_election_v1',
       '4': 'hvc_ch4_checks_v1',
       '5': 'hvc_ch5_checks_v1',
-      '6': 'hvc_ch6_checks_v1'
+      '6': 'hvc_ch6_checks_v1',
+      '7': 'hvc_ch7_checks_v1'
     };
     const CHAPTER_HREFS = {
       '1': 'chapitre-1.html',
@@ -327,7 +340,8 @@
       '3': 'election-delegues.html',
       '4': 'chapitre-4.html',
       '5': 'chapitre-5.html',
-      '6': 'chapitre-6.html'
+      '6': 'chapitre-6.html',
+      '7': 'chapitre-7.html'
     };
 
     function loadState() {
@@ -402,6 +416,9 @@
       }
       if (chapId === '6') {
         try { localStorage.removeItem('hvc_ch6_deleg_v1'); } catch(e) {}
+      }
+      if (chapId === '7') {
+        try { localStorage.removeItem('hvc_ch7_votes_v1'); } catch(e) {}
       }
       if (chapId === '5') {
         try { localStorage.removeItem('hvc_ch5_synth_open_v1'); } catch(e) {}

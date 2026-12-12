@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapitre 7 · Concours Porte de Noël — Heure Bleue 6ème B</title>
+<meta name="claude:search" content="Chapitre d'une appli d'heure de vie de classe consacré au concours de la plus belle porte de Noël. Les élèves découvrent les règles et le jury, comparent sept idées de décoration illustrées, votent pour leur thème, se répartissent en équipes et cochent une fiche récap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #eef3f8; --surface: #ffffff; --border: #dbe4ee; --border-light: #e9eff5;
+    --text-primary: #172431; --text-secondary: #5c6b7a; --text-muted: #a2afba;
+    --blue: #2d6ca8; --blue-light: #e5eff9; --amber: #d98e2b; --amber-light: #fbf1e2;
+    --green: #1d9e75; --green-light: #e8f5ef; --red: #c0392b; --red-light: #fbeae8;
+    --font: 'DM Sans', sans-serif; --mono: 'DM Mono', monospace;
+  }
+  body { font-family: var(--font); background-color: var(--bg); color: var(--text-primary); min-height: 100vh; padding: 2rem 1.5rem 4rem; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; color: var(--text-muted); text-decoration: none; margin-bottom: 1.5rem; }
+  .back-link:hover { color: var(--blue); }
+
+  .chapter-head { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; margin-bottom: 1.75rem; }
+  .chapter-head .badge { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .chapter-head h1 { font-size: 26px; font-weight: 500; margin-bottom: 10px; }
+  .chapter-head p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .mode-note { margin-top: 14px; background: var(--amber-light); color: #8a5c14; border-radius: 8px; padding: 10px 14px; font-size: 12.5px; line-height: 1.5; }
+
+  .section-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); display: flex; align-items: center; gap: 10px; margin: 2rem 0 1rem; }
+  .section-lbl::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* INFOS */
+  .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
+  .info { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .info-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+  .info-v { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .info-d { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+
+  .rules { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 0 12px 12px 0; padding: 16px 20px; margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); }
+  .rules strong { color: var(--text-primary); }
+  .rules ol { margin: 6px 0 0 20px; }
+  .jury { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .jury span { background: var(--blue-light); color: var(--blue); border-radius: 20px; padding: 5px 12px; font-size: 12.5px; }
+
+  /* IDEAS */
+  .idea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 680px) { .idea-grid { grid-template-columns: 1fr; } }
+  .idea { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; transition: border-color .2s, box-shadow .2s; }
+  .idea.winner { border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,158,117,0.18); }
+  .idea svg { width: 112px; height: 178px; display: block; border-radius: 6px; }
+  .idea h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .idea .lvl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.04em; border-radius: 5px; padding: 3px 7px; display: inline-block; margin-bottom: 8px; background: var(--green-light); color: var(--green); }
+  .idea .lvl.m { background: var(--amber-light); color: var(--amber); }
+  .idea p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px; }
+  .idea .mat { font-size: 12px; color: var(--text-primary); line-height: 1.45; margin-bottom: 8px; }
+  .idea .mat b { font-weight: 500; color: var(--amber); }
+  .idea a.photo { font-size: 12.5px; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .idea a.photo:hover { text-decoration: underline; }
+  .vote { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .vote label { font-size: 12px; color: var(--text-muted); }
+  .vote-input { width: 64px; text-align: center; font-family: var(--mono); font-size: 16px; font-weight: 500; border: 1.5px solid var(--border); border-radius: 8px; padding: 6px; background: var(--surface); color: var(--text-primary); }
+  .vote-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,108,168,0.15); }
+
+  .vote-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .vote-res { font-size: 14px; color: var(--text-secondary); }
+  .vote-res strong { color: var(--green); font-size: 17px; }
+
+  .btn { font-family: var(--font); font-size: 13.5px; font-weight: 500; background: var(--blue); color: #fff; border: none; border-radius: 9px; padding: 11px 22px; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: #235682; }
+  .btn.ghost { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); }
+  .btn.ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* TEAMS */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .team { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .team h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .team p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+  .timeline { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-top: 12px; }
+  .tl-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 13.5px; line-height: 1.5; }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-row b { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--blue); letter-spacing: 0.04em; padding-top: 2px; }
+  @media (max-width: 520px) { .tl-row { grid-template-columns: 1fr; gap: 2px; } }
+
+  /* RECAP */
+  .recap-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; }
+  .recap-card h2 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .recap-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; }
+  .check-group { margin-bottom: 18px; }
+  .check-group-title { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-light); cursor: pointer; user-select: none; }
+  .check-item:last-child { border-bottom: none; }
+  .check-box { width: 19px; height: 19px; border-radius: 5px; border: 1.5px solid var(--border); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; transition: background .15s, border-color .15s; }
+  .check-item.checked .check-box { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .check-item.checked .check-text { color: var(--text-muted); text-decoration: line-through; }
+  .check-text { font-size: 13.5px; line-height: 1.4; }
+  .finish-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; gap: 12px; flex-wrap: wrap; }
+  .finish-hint { font-size: 12px; color: var(--text-muted); }
+  .foot { text-align: center; padding: 2.5rem 0 0; font-family: var(--mono); font-size: 10px; color: var(--text-muted); letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a href="index.html" class="back-link">← Retour au sommaire</a>
+
+  <div class="chapter-head">
+    <div class="badge">Chapitre 7 · Projet de classe</div>
+    <h1>🎄 Concours Porte de Noël</h1>
+    <p>Cette séance d'Heure bleue est consacrée au <strong>concours de la plus belle porte de Noël</strong> du collège. Ensemble, on choisit un thème, on se répartit le travail et on transforme la porte de notre classe avec les décorations que chacun a apportées de chez lui. Objectif : coopérer, être créatifs… et impressionner le jury !</p>
+    <div class="mode-note">📅 <strong>Lundi 14 décembre</strong> : on commence sur le <strong>temps du midi</strong> puis on termine pendant l'<strong>Heure bleue</strong>, en <strong>salle 23 ou en salle de permanence</strong>. Pense à apporter tes restes de décorations de Noël !</div>
+  </div>
+
+  <div class="section-lbl">Étape 1 · Le concours en bref</div>
+  <div class="info-grid">
+    <div class="info">
+      <div class="info-k">Durée du concours</div>
+      <div class="info-v">1er → 15 décembre</div>
+      <div class="info-d">Du mardi 1er au mardi 15 décembre 2026.</div>
+    </div>
+    <div class="info">
+      <div class="info-k">Notre séance</div>
+      <div class="info-v">Lundi 14 décembre</div>
+      <div class="info-d">Midi + Heure bleue, salle 23 ou permanence.</div>
+    </div>
+    <div class="info">
+      <div class="info-k">Passage du jury</div>
+      <div class="info-v">Jeudi 17 décembre</div>
+      <div class="info-d">La porte doit être finie et en bon état ce jour-là.</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <strong>⚠️ Les 2 règles du concours</strong>
+    <ol>
+      <li><strong>Travail strictement par classe :</strong> on décore uniquement NOTRE porte. Personne ne touche à la porte d'une autre classe.</li>
+      <li><strong>Rester dans le cadre de la porte :</strong> pas de grosses décorations qui débordent autour. Le décor reste dans un périmètre raisonnable.</li>
+    </ol>
+    <div class="jury">
+      <span>🎵 Mme Lemoyne, professeure de musique</span>
+      <span>👨‍🍳 M. Rizet, chef cuisinier</span>
+      <span>🧑‍🏫 Moussa, AED</span>
+      <span>📋 M. Deston, CPE</span>
+    </div>
+  </div>
+
+  <div class="section-lbl">Étape 2 · Choisir notre thème</div>
+  <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;margin-bottom:14px;">Voici 7 idées. Regarde les dessins, clique sur « Voir des photos » pour trouver de l'inspiration, puis votez à main levée : le professeur note le nombre de mains sous chaque idée. Vous pouvez aussi proposer votre propre thème !</p>
+  <div class="idea-grid" id="ideas"></div>
+
+  <div class="vote-bar">
+    <div class="vote-res" id="voteRes">Entrez les votes pour connaître le thème gagnant.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn ghost" id="resetVotes">Effacer les votes</button>
+      <button class="btn" id="showWinner">🏆 Voir le thème gagnant</button>
+    </div>
+  </div>
+
+  <div class="section-lbl">Étape 3 · Se répartir le travail</div>
+  <div class="team-grid">
+    <div class="team"><h4>🎨 Équipe Fond</h4><p>Recouvre la porte (papier kraft, papier cadeau, nappe) pour créer le décor de base.</p></div>
+    <div class="team"><h4>✂️ Équipe Découpage</h4><p>Trace et découpe les formes : flocons, étoiles, mains, briques, bonbons…</p></div>
+    <div class="team"><h4>✨ Équipe Déco</h4><p>Trie les décorations apportées et place guirlandes, boules et rubans.</p></div>
+    <div class="team"><h4>🔤 Équipe Lettres</h4><p>Écrit le titre de la porte, par exemple « Joyeux Noël de la 6ème B ».</p></div>
+    <div class="team"><h4>📸 Équipe Finition</h4><p>Vérifie que tout tient bien, que rien ne déborde, range la salle et prend la photo finale.</p></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-row"><b>AVANT LUNDI</b><span>Je récupère chez moi des restes de déco de Noël et je réfléchis à une idée de thème.</span></div>
+    <div class="tl-row"><b>TEMPS DU MIDI</b><span>Vote du thème, répartition en équipes, tri des décorations, début du découpage.</span></div>
+    <div class="tl-row"><b>HEURE BLEUE</b><span>Montage sur la porte, ajout du titre, finitions et photo de la porte terminée.</span></div>
+    <div class="tl-row"><b>JEUDI 17</b><span>Passage du jury : on vérifie avant que rien ne s'est décollé.</span></div>
+  </div>
+  <div class="mode-note">💡 <strong>Conseil :</strong> utilise de la patafix ou du scotch de peintre (repositionnable) pour ne pas abîmer la porte quand on enlèvera la décoration.</div>
+
+  <div class="section-lbl">Étape 4 · Fiche récap</div>
+  <div class="recap-card">
+    <h2>Mon rôle dans le projet</h2>
+    <div class="recap-sub">Coche au fur et à mesure. Ta progression est enregistrée sur cet ordinateur.</div>
+
+    <div class="check-group">
+      <div class="check-group-title">Avant la séance</div>
+      <div class="check-item" data-id="c1"><div class="check-box">✓</div><div class="check-text">J'ai apporté des restes de décorations de Noël (si j'en avais à la maison)</div></div>
+      <div class="check-item" data-id="c2"><div class="check-box">✓</div><div class="check-text">J'ai réfléchi à une idée de thème à proposer à la classe</div></div>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-title">Pendant la séance</div>
+      <div class="check-item" data-id="c3"><div class="check-box">✓</div><div class="check-text">J'ai voté et j'accepte le thème choisi par la majorité</div></div>
+      <div class="check-item" data-id="c4"><div class="check-box">✓</div><div class="check-text">Je connais mon équipe et ma mission</div></div>
+      <div class="check-item" data-id="c5"><div class="check-box">✓</div><div class="check-text">J'écoute les idées des autres et j'aide quand mon équipe a fini</div></div>
+      <div class="check-item" data-id="c6"><div class="check-box">✓</div><div class="check-text">Je décore uniquement la porte de ma classe et rien ne déborde du cadre</div></div>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-title">Après la séance</div>
+      <div class="check-item" data-id="c7"><div class="check-box">✓</div><div class="check-text">J'ai aidé à ranger la salle et à jeter les chutes de papier</div></div>
+      <div class="check-item" data-id="c8"><div class="check-box">✓</div><div class="check-text">Je prends soin de notre porte jusqu'au passage du jury, jeudi 17 décembre</div></div>
+    </div>
+
+    <div class="finish-row">
+      <div class="finish-hint" id="checkCount">0 / 8 cochées</div>
+      <button class="btn" id="finishBtn">Terminer le chapitre</button>
+    </div>
+  </div>
+
+  <div class="foot">Heure Bleue · 6ème B · Chapitre 7</div>
+</div>
+
+<script>
+{
+  const W = 112, H = 178;
+  const frame = (bg, inner) => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="${W}" height="${H}" fill="#c9b79c"/>
+    <rect x="8" y="8" width="96" height="170" fill="${bg}"/>
+    ${inner}
+    <circle cx="94" cy="100" r="3.5" fill="#d9b23a" stroke="#8a6d16" stroke-width="1"/>
+  </svg>`;
+
+  const flakes = (n, col) => Array.from({length:n}, (_, i) => {
+    const x = 14 + (i * 37) % 84, y = 14 + (i * 53) % 150;
+    return `<g stroke="${col}" stroke-width="1.2" stroke-linecap="round"><line x1="${x-4}" y1="${y}" x2="${x+4}" y2="${y}"/><line x1="${x}" y1="${y-4}" x2="${x}" y2="${y+4}"/><line x1="${x-3}" y1="${y-3}" x2="${x+3}" y2="${y+3}"/><line x1="${x-3}" y1="${y+3}" x2="${x+3}" y2="${y-3}"/></g>`;
+  }).join('');
+
+  const IDEAS = [
+    { id: 'snow', name: '⛄ Le bonhomme de neige géant', lvl: 'Facile',
+      txt: 'Toute la porte devient un grand bonhomme de neige avec son écharpe, ses boutons et son chapeau.',
+      mat: 'papier blanc ou coton, feutrine, papier noir, une vraie écharpe',
+      q: 'porte classe noel bonhomme de neige',
+      svg: frame('#4f86c6', flakes(7, '#ffffffaa') + `
+        <circle cx="56" cy="128" r="36" fill="#fff"/><circle cx="56" cy="64" r="26" fill="#fff"/>
+        <rect x="38" y="30" width="36" height="6" fill="#222"/><rect x="44" y="14" width="24" height="18" fill="#222"/>
+        <circle cx="47" cy="60" r="3" fill="#222"/><circle cx="65" cy="60" r="3" fill="#222"/>
+        <polygon points="56,66 56,72 72,69" fill="#f08a24"/>
+        <rect x="32" y="86" width="48" height="9" rx="3" fill="#c0392b"/><rect x="64" y="90" width="9" height="24" rx="3" fill="#c0392b"/>
+        <circle cx="56" cy="112" r="3.5" fill="#222"/><circle cx="56" cy="128" r="3.5" fill="#222"/><circle cx="56" cy="144" r="3.5" fill="#222"/>`) },
+
+    { id: 'ginger', name: '🍪 La maison en pain d’épices', lvl: 'Moyen',
+      txt: 'La porte se transforme en maison de biscuit : toit glacé, bonbons, sucres d’orge et petits bonshommes.',
+      mat: 'papier kraft marron, peinture ou papier blanc pour le glaçage, papier de couleur pour les bonbons',
+      q: 'porte classe noel maison pain d epices',
+      svg: frame('#a86a3d', `
+        <polygon points="8,48 56,10 104,48" fill="#8b4f28"/>
+        <polyline points="10,48 18,42 26,48 34,42 42,48 50,42 58,48 66,42 74,48 82,42 90,48 98,42 104,48" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="24" y="64" width="22" height="22" fill="#f7d774" stroke="#fff" stroke-width="2.5"/><rect x="66" y="64" width="22" height="22" fill="#f7d774" stroke="#fff" stroke-width="2.5"/>
+        <path d="M40 178 V126 a16 16 0 0 1 32 0 V178" fill="#6e3a1a" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="20" cy="110" r="6" fill="#e74c3c"/><circle cx="92" cy="110" r="6" fill="#2ecc71"/><circle cx="20" cy="150" r="6" fill="#3498db"/><circle cx="92" cy="150" r="6" fill="#f1c40f"/>`) },
+
+    { id: 'tree', name: '🎄 Le sapin de récup', lvl: 'Facile',
+      txt: 'Un grand sapin dessiné avec les guirlandes apportées par la classe, décoré de toutes les boules récupérées. Parfait pour utiliser les restes de déco !',
+      mat: 'guirlandes vertes, boules, étoile, papier cadeau pour les paquets au pied du sapin',
+      q: 'porte classe noel sapin guirlandes',
+      svg: frame('#f4efe6', `
+        <polygon points="56,22 100,140 12,140" fill="#2e8b57"/>
+        <polyline points="40,64 72,72" stroke="#d4af37" stroke-width="2.5" fill="none"/><polyline points="30,92 82,102" stroke="#d4af37" stroke-width="2.5" fill="none"/><polyline points="22,120 92,130" stroke="#d4af37" stroke-width="2.5" fill="none"/>
+        <circle cx="50" cy="56" r="4" fill="#c0392b"/><circle cx="64" cy="84" r="4.5" fill="#2d6ca8"/><circle cx="40" cy="104" r="4.5" fill="#f1c40f"/><circle cx="74" cy="114" r="4.5" fill="#c0392b"/><circle cx="54" cy="128" r="4.5" fill="#8e44ad"/><circle cx="30" cy="132" r="4" fill="#2d6ca8"/>
+        <polygon points="56,8 60,18 71,18 62,24 66,34 56,28 46,34 50,24 41,18 52,18" fill="#f1c40f"/>
+        <rect x="50" y="140" width="12" height="12" fill="#7a4a24"/>
+        <rect x="18" y="152" width="22" height="18" fill="#c0392b"/><rect x="27" y="152" width="4" height="18" fill="#f1c40f"/>
+        <rect x="72" y="156" width="20" height="14" fill="#2d6ca8"/><rect x="80" y="156" width="4" height="14" fill="#fff"/>`) },
+
+    { id: 'gift', name: '🎁 Le cadeau géant', lvl: 'Facile',
+      txt: 'On emballe toute la porte comme un énorme cadeau, avec un gros nœud et une étiquette « Pour la 6ème B ».',
+      mat: 'papier cadeau ou nappe en papier, large ruban ou bandes de papier, carton pour l’étiquette',
+      q: 'porte classe noel cadeau geant',
+      svg: frame('#c0392b', `
+        <g fill="#d9534f">${Array.from({length:12},(_,i)=>`<circle cx="${18+(i%3)*38}" cy="${20+Math.floor(i/3)*44}" r="5"/>`).join('')}</g>
+        <rect x="48" y="8" width="16" height="170" fill="#f1c40f"/><rect x="8" y="82" width="96" height="16" fill="#f1c40f"/>
+        <path d="M56 90 C36 64 22 74 30 88 C36 98 50 94 56 90 Z" fill="#f7dc6f" stroke="#c9a227" stroke-width="1.5"/>
+        <path d="M56 90 C76 64 90 74 82 88 C76 98 62 94 56 90 Z" fill="#f7dc6f" stroke="#c9a227" stroke-width="1.5"/>
+        <circle cx="56" cy="90" r="6" fill="#c9a227"/>
+        <rect x="66" y="120" width="30" height="18" rx="3" fill="#fff" transform="rotate(-8 81 129)"/>
+        <text x="81" y="132" font-size="7" text-anchor="middle" fill="#c0392b" font-family="sans-serif" transform="rotate(-8 81 129)">6ème B</text>`) },
+
+    { id: 'chimney', name: '🧦 La cheminée aux chaussettes', lvl: 'Moyen',
+      txt: 'Une cheminée en briques avec un feu, et une chaussette de Noël au prénom de chaque élève accrochée dessus.',
+      mat: 'papier rouge et blanc (briques), papier orange et jaune (flammes), feutrine pour les chaussettes',
+      q: 'porte classe noel cheminee chaussettes',
+      svg: frame('#2c3e50', `
+        <rect x="14" y="40" width="84" height="138" fill="#b5462f"/>
+        <g stroke="#e8d5c4" stroke-width="1.2">${Array.from({length:12},(_,i)=>`<line x1="14" y1="${52+i*11}" x2="98" y2="${52+i*11}"/>`).join('')}</g>
+        <rect x="10" y="34" width="92" height="12" fill="#e8d5c4"/>
+        <rect x="30" y="110" width="52" height="68" fill="#1b1b1b"/>
+        <path d="M44 178 C40 160 50 152 48 140 C58 150 54 132 62 126 C62 144 74 148 68 178 Z" fill="#f39c12"/>
+        <path d="M50 178 C50 166 56 160 56 152 C62 160 64 168 62 178 Z" fill="#f7dc6f"/>
+        ${[22,42,62,82].map((x,i)=>`<path d="M${x} 46 v16 h-6 a5 5 0 0 0 0 10 h12 v-26 z" fill="${['#c0392b','#2e8b57','#2d6ca8','#c0392b'][i]}"/><rect x="${x-1}" y="44" width="10" height="5" fill="#fff"/>`).join('')}`) },
+
+    { id: 'night', name: '🌙 Le village sous la neige', lvl: 'Moyen',
+      txt: 'Une nuit bleue et étoilée, des petites maisons éclairées, des sapins et des flocons découpés par toute la classe.',
+      mat: 'papier bleu foncé ou noir, papier blanc pour les flocons, papier jaune pour les fenêtres',
+      q: 'porte classe noel village neige nuit',
+      svg: frame('#14244a', flakes(9, '#ffffff') + `
+        <circle cx="82" cy="30" r="11" fill="#f7e9a8"/><circle cx="87" cy="26" r="10" fill="#14244a"/>
+        <path d="M8 150 Q56 128 104 150 V178 H8 Z" fill="#fff"/>
+        <rect x="18" y="120" width="22" height="24" fill="#3a4f7a"/><polygon points="15,121 29,106 43,121" fill="#fff"/><rect x="25" y="128" width="8" height="8" fill="#f7d774"/>
+        <rect x="62" y="114" width="28" height="30" fill="#4a3a6a"/><polygon points="58,115 76,98 94,115" fill="#fff"/><rect x="66" y="122" width="8" height="8" fill="#f7d774"/><rect x="78" y="122" width="8" height="8" fill="#f7d774"/>
+        <polygon points="50,104 58,136 42,136" fill="#1e5a3c"/>`) },
+
+    { id: 'reindeer', name: '🦌 Le renne aux mains de la classe', lvl: 'Facile',
+      txt: 'Un grand renne dont les bois sont faits avec les mains découpées de tous les élèves : chacun laisse sa trace sur la porte !',
+      mat: 'papier kraft marron, papier de couleur pour les mains, un gros pompon ou une boule rouge pour le nez',
+      q: 'porte classe noel renne mains bois',
+      svg: frame('#e9f2ea', `
+        ${[[30,30,-30],[22,48,-55],[40,18,-10],[82,30,30],[90,48,55],[72,18,10]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})" fill="${r<0?'#e67e22':'#d35400'}"><rect x="${x-7}" y="${y}" width="14" height="14" rx="4"/>${[-6,-2,2,6].map(dx=>`<rect x="${x+dx-1.5}" y="${y-10}" width="3.5" height="12" rx="1.7"/>`).join('')}</g>`).join('')}
+        <ellipse cx="56" cy="104" rx="32" ry="40" fill="#8b5a2b"/>
+        <ellipse cx="56" cy="132" rx="20" ry="16" fill="#c49a6c"/>
+        <circle cx="44" cy="94" r="5" fill="#fff"/><circle cx="68" cy="94" r="5" fill="#fff"/><circle cx="45" cy="95" r="2.5" fill="#222"/><circle cx="67" cy="95" r="2.5" fill="#222"/>
+        <circle cx="56" cy="124" r="8" fill="#e74c3c"/><circle cx="53" cy="121" r="2.2" fill="#ffffffaa"/>
+        <rect x="34" y="150" width="44" height="8" rx="3" fill="#2e8b57"/>`) }
+  ];
+
+  const VOTE_KEY = 'hvc_ch7_votes_v1';
+  const CHECK_KEY = 'hvc_ch7_checks_v1';
+  const load = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : {}; } catch(e) { return {}; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+  let votes = load(VOTE_KEY);
+
+  const grid = document.getElementById('ideas');
+  grid.innerHTML = IDEAS.map(it => `
+    <div class="idea" id="idea-${it.id}">
+      ${it.svg}
+      <div>
+        <h3>${it.name}</h3>
+        <span class="lvl ${it.lvl === 'Moyen' ? 'm' : ''}">${it.lvl}</span>
+        <p>${it.txt}</p>
+        <div class="mat"><b>Matériel :</b> ${it.mat}</div>
+        <a class="photo" href="https://www.pinterest.fr/search/pins/?q=${encodeURIComponent(it.q)}" target="_blank" rel="noopener">📷 Voir des photos →</a>
+        <div class="vote"><label for="v-${it.id}">Votes</label><input class="vote-input" type="number" min="0" max="40" id="v-${it.id}" data-id="${it.id}" value="${votes[it.id] ?? ''}" placeholder="0"></div>
+      </div>
+    </div>`).join('');
+
+  grid.querySelectorAll('.vote-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const n = parseInt(inp.value, 10);
+      if (isNaN(n)) delete votes[inp.dataset.id]; else votes[inp.dataset.id] = Math.max(0, n);
+      save(VOTE_KEY, votes);
+    });
+  });
+
+  const res = document.getElementById('voteRes');
+  function showWinner() {
+    document.querySelectorAll('.idea').forEach(el => el.classList.remove('winner'));
+    const total = Object.values(votes).reduce((a, b) => a + b, 0);
+    if (!total) { res.textContent = 'Aucun vote pour l’instant : entrez le nombre de mains levées sous chaque idée.'; return; }
+    const max = Math.max(...Object.values(votes));
+    const win = IDEAS.filter(it => votes[it.id] === max);
+    win.forEach(it => document.getElementById('idea-' + it.id).classList.add('winner'));
+    res.innerHTML = '';
+    const s = document.createElement('strong');
+    s.textContent = win.map(it => it.name).join(' / ');
+    res.append(win.length > 1 ? 'Égalité ! ' : 'Thème gagnant : ', s, ` (${max} vote${max > 1 ? 's' : ''} sur ${total})`);
+    document.getElementById('idea-' + win[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.getElementById('showWinner').addEventListener('click', showWinner);
+  document.getElementById('resetVotes').addEventListener('click', () => {
+    votes = {}; save(VOTE_KEY, votes);
+    grid.querySelectorAll('.vote-input').forEach(i => i.value = '');
+    document.querySelectorAll('.idea').forEach(el => el.classList.remove('winner'));
+    res.textContent = 'Votes effacés.';
+  });
+
+  let checks = load(CHECK_KEY);
+  function renderChecks() {
+    const items = document.querySelectorAll('.check-item');
+    items.forEach(el => el.classList.toggle('checked', !!checks[el.dataset.id]));
+    const done = Object.values(checks).filter(Boolean).length;
+    document.getElementById('checkCount').textContent = done + ' / ' + items.length + ' cochées';
+  }
+  document.querySelectorAll('.check-item').forEach(el => {
+    el.addEventListener('click', () => { checks[el.dataset.id] = !checks[el.dataset.id]; save(CHECK_KEY, checks); renderChecks(); });
+  });
+  document.getElementById('finishBtn').addEventListener('click', () => { window.location.href = 'index.html?done=7'; });
+  renderChecks();
+}
+</script>
+</body>
+</html>
